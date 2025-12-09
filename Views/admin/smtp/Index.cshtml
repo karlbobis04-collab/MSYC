@@ -1,0 +1,104 @@
+﻿@model MYSC.Models.SmtpModel
+@{
+    Layout="_AdminLayout";
+    ViewData["Title"] = "Smtp Information";
+}
+  
+ <div class="page-content">
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-flex align-items-center justify-content-between">
+                    <h4 class="mb-0">Smtp Information</h4>
+
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="/admin/dashboard"><i class="fa fa-home me-1"></i>Langauges</a></li>
+                            <li class="breadcrumb-item active">Smtp Information</li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->         
+        <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                       <div class="card-header bg-primary">
+                            <h4 class="card-title text-white mb-0"><i class="fa fa-envelope me-1"></i>Smtp Information</h4>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-title-desc">Please input smtp information</p>
+                            @if(TempData["message"] != null){ 
+                                 <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="uil uil-check me-2"></i>
+                                    @TempData["message"]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                    </button>
+                                </div>
+                            }
+                       
+                            
+                            
+                            <form asp-action="Update" asp-controller="smtp" method="post">
+                                
+                                <div class="mb-3 row">
+                                    <label for="example-text-input" class="col-md-2 col-form-label">Smtp Host</label>
+                                    <div class="col-md-10">
+                                        <input class="form-control" asp-for="Smtp_Host" type="text"  placeholder="smtp.gmail.com">
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label for="example-search-input" class="col-md-2 col-form-label">Smtp Port</label>
+                                    <div class="col-md-10">
+                                        <input class="form-control" asp-for="Smtp_Port" type="number"  placeholder="587">
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label for="example-email-input" class="col-md-2 col-form-label">Smtp Email</label>
+                                    <div class="col-md-10">
+                                        <input class="form-control" type="email"asp-for="Smtp_Email" placeholder="admin@demo.com">
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label for="example-url-input" class="col-md-2 col-form-label">Smtp Password</label>
+                                    <div class="col-md-10">
+                                        <input class="form-control" type="text" asp-for="Smtp_Password" placeholder="Smtp Password">
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label for="example-url-input" class="col-md-2 col-form-label">From Email</label>
+                                    <div class="col-md-10">
+                                        <input class="form-control" type="email" asp-for="From_Email" placeholder="From Email">
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <label for="example-url-input" class="col-md-2 col-form-label">From Name</label>
+                                    <div class="col-md-10">
+                                        <input class="form-control" type="text" asp-for="From_Name" placeholder="From Name">
+                                    </div>
+                                </div>
+                                 <div class="mb-3 row">
+                                    <label for="example-url-input" class="col-md-2 col-form-label">To Email</label>
+                                    <div class="col-md-10">
+                                        <input class="form-control" type="text" asp-for="To_Email" placeholder="To Email">
+                                    </div>
+                                </div>
+                                <div class="mb-3 row">
+                                    <div class="col-md-12 text-end">
+                                        <button type="submit" class="btn btn-primary waves-effect waves-light w-md"><i class="fa fa-save me-1"></i>Submit</button>
+                                    </div>
+                                </div>  
+                            </form>
+                                                    
+                        </div>
+                    </div>
+                </div> <!-- end col -->
+            </div>
+        <!-- end row -->
+                        
+    </div> <!-- container-fluid -->
+</div>

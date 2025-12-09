@@ -1,0 +1,91 @@
+﻿@model MYSC.Models.UserModel
+@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@{
+    Layout="_LoginLayout";
+    ViewData["Title"] = "Login";
+}
+  
+@functions{
+   
+    public async Task<String> GetInfo(string Info)
+    {
+        var configs = await _context.Webconfig.ToListAsync();
+        var validtext = configs.Where(x => x.Item == Info).FirstOrDefault();
+        string returndata = "";
+        if (validtext != null)
+        {
+            returndata = validtext.Content;
+        }
+        return returndata;
+    }
+}
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="text-center">
+                    <a href="/home" class="mb-5 d-block auth-logo">
+                        <img src="~/img/@await GetInfo("Logo")" alt="" style="width:250px" class="logo logo-dark">
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-center justify-content-center">
+            <div class="col-md-8 col-lg-6 col-xl-5">
+                <div class="card">                           
+                    <div class="card-body p-4"> 
+                        <div class="text-center mt-2">
+                            <h3 style="font-weight:bold">Login</h3>
+                            <p class="text-muted">Sign in to continue to MSYC.</p>
+                        </div>
+                        <div class="p-2 mt-4">
+                            @if(TempData["Message"] != null){ 
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="uil uil-check me-2"></i>
+                                @TempData["Message"]
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                </button>
+                            </div>
+                        }
+                            <form asp-action="submit" method="post">
+                                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="username">Username</label>
+                                    <input type="Email" asp-for="Email" class="form-control"  placeholder="Enter Email" />
+                                </div>
+                
+                                <div class="mb-3">                                    
+                                    <label class="form-label" for="userpassword">Password</label>
+                                    <input type="password" asp-for="Password"  class="form-control"  placeholder="Enter password" />
+                                </div>
+                
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" >
+                                    <label class="form-check-label" >Remember me</label>
+                                </div>
+                                        
+                                <div class="mt-3 text-end">
+                                    <button class="btn btn-primary w-sm waves-effect waves-light" type="submit">Log In</button>
+                                </div>  
+
+                               @* <div class="mt-4 text-center">
+                                    <p class="mb-0">Don't have an account ? <a href="auth-register.html" class="fw-medium text-primary"> Signup now </a> </p>
+                                </div>*@
+                            </form>
+                        </div>
+            
+                    </div>
+                </div>
+
+                <div class="mt-5 text-center">
+                    <p class="text-white">Copyright &copy; @DateTime.Now.Year. Government of Barbados. All Rights Reserved. Web Application By Sioure Enterprise</p>
+                </div>
+
+            </div>
+        </div>
+        <!-- end row -->
+    </div>
+    
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

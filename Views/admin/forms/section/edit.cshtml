@@ -1,0 +1,265 @@
+﻿@model MYSC.Models.OnlineFormSection
+@{
+    Layout="_AdminLayout";
+    ViewData["Title"] = "Edit Online Form Section";
+}
+ <div class="page-content">
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-flex align-items-center justify-content-between">
+                    <h4 class="mb-0">Edit Online Form Section</h4>
+
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="/admin/dashboard"><i class="fa fa-home me-1"></i>Langauges</a></li>
+                            <li class="breadcrumb-item"><a asp-action="index" asp-controller="forms">Online Forms</a></li>
+                            <li class="breadcrumb-item active">Edit Online Form Section</li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->         
+        <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                       <div class="card-header bg-primary">
+                            <h4 class="card-title text-white mb-0"><i class="fa fa-edit me-1"></i>Edit Online Form Section</h4>
+                        </div>
+                        <div class="card-body">
+                            @if(TempData["message"] != null){ 
+                                 <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="uil uil-check me-2"></i>
+                                    @TempData["message"]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                    </button>
+                                </div>
+                            }
+                            <form id="create_form"  method="post" asp-action="SectionUpdate" asp-controller="forms" enctype="multipart/form-data">  
+                                <input type="hidden" name="Id" value="@Model.Id">
+                                <input type="hidden" name="OnlineFormId" value="@Model.OnlineFormId">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                         <div class="mb-3 ">
+                                            <label for="example-text-input" class="col-form-label">Title<span class="text-danger">*</span></label>
+                                             <input class="form-control" id="title" name="Title" value="@Model.Title" type="text" placeholder="please input title" required>
+                                        </div>
+                                        <div class="mb-3 ">
+                                            <label for="example-text-input" class="col-form-label">Text</label> 
+                                            <textarea class="form-control" id="text" value="@Model.Text"  placeholder="please input content" cols="30" rows="5" name="Text" >@Model.Text</textarea>
+                                        </div>
+                                    </div>                                   
+                                </div>
+                                <hr>
+                                <div class="mb-1">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                             <button type="submit" class="btn btn-primary waves-effect waves-light"><i class="fa fa-save me-1"></i>Save</button>
+                                        </div>
+                                        <div class="col-md-6 text-end">
+                                           <a href="/admin/forms/edit/@Html.DisplayFor(modelItem => Model.OnlineFormId)" class="btn btn-danger waves-effect waves-light"><i class="fa fa-chevron-left me-1"></i>Back</a>
+                                        </div>
+                                    </div>
+                                </div> 
+                            </form>
+                            <div class="row mb-2 mt-5">
+                                    <div class="col-md-6">
+                                    <div class="mb-1">
+                                        <h5 class="mt-3"> <i class="fa fa-list me-1"></i>Online Form Elements</h5>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-end">
+                                    <div class="mb-1">
+                                        <a  class="btn btn-primary waves-effect waves-light " onclick="add_element()" href="javascript:void(0)"><i class="mdi mdi-plus me-2"></i> Add Element</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <table id="social_table" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                    <thead class="bg-primary text-white">
+                                        <tr>
+                                            <th></th>
+                                            <th>Label</th>
+                                            <th>Type</th>
+                                            <th class="text-center">Required</th>
+                                            <th>Note</th>
+                                            <th class="text-center" style="width:70px">Action</th>                                   
+                                        </tr>
+                                    </thead>
+                            @{
+                                int qty = 1;
+                            }
+                            <tbody>
+                                @foreach (var item in Model.Elements)
+                                {
+                                    <tr>
+                                        <td>@qty</td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Label) 
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Type)
+                                        </td> 
+
+                                        @if (item.Required == 1)
+                                        {
+                                            <td class="text-center">Yes</td>
+                                        }
+                                        else
+                                        {
+                                            <td class="text-center">No</td>
+                                        }
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Note)
+                                        </td> 
+                                        <td class="text-center">
+                                            <div class="btn-group">
+                                                <a href="javascript:void(0);" class="btn btn-primary btn-sm" onclick="onEditFormElement('@item.Id')"><i class="uil uil-pen font-size-18"></i></a>
+                                                <a href="javascript:void(0);" class="btn btn-danger btn-sm" onclick="deleteFormElement('@item.Id')"><i class="uil uil-trash-alt font-size-18"></i></a>
+                                            </div>                                        
+                                        </td>
+                                        @{
+                                            qty++;
+                                        }
+                                    </tr>  
+                                    
+                                }
+                            </tbody>
+                                </table>
+                        </div>
+                    </div>
+                </div> <!-- end col -->
+            </div>
+        <!-- end row -->
+    </div> <!-- container-fluid -->
+</div>
+<div id="element_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+       
+            <div class="modal-content">
+                 <form id="elementform" action="/admin/forms/element/save" method="post">
+                    
+                    <div class="modal-header bg-primary">
+                        <h5 class="modal-title text-white" id="add_element_title"><i class="fa fa-plus me-1"></i>Add Element</h5>
+                         <h5 class="modal-title text-white" id="edit_element_title" style="display:none"><i class="fa fa-edit me-1"></i>Edit Element</h5>
+                        <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close">
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                         <input type="hidden" name="Id" id="element_id">
+                            <input type="hidden" name="OnlineFormSectionId" value="@Model.Id">
+                        <div class="mb-3 ">
+                            <label for="example-text-input" class="col-form-label">Label <span class="text-danger">*</span></label>
+                             <input class="form-control" id="Label" name="Label" type="text" placeholder="please input Label" required>
+                        </div>
+                        <div class="mb-3 ">
+                            <label for="example-text-input" class="col-form-label">Type <span class="text-danger">*</span></label>
+                            <select class="form-control" name="Type" id="Type" required>
+                                <option value=""> Select Input Type</option>
+                                 <option value="Short Text">Short Text</option>
+                                 <option value="Long Text">Long Text</option>
+                                 <option value="Date">Date</option>
+                                <option value="File">File</option>
+                            </select>
+                        </div>
+                        <div class="mb-3 ">
+                            <label for="example-text-input" class="col-form-label">Required Option<span class="text-danger">*</span></label>
+                            <select class="form-control" name="Required" id="Required" required>
+                                 <option value="0">No</option>
+                                 <option value="1">Yes</option>
+                            </select>
+                        </div>
+                        <div class="mb-3 ">
+                            <label for="example-text-input" class="col-form-label">Note</label>
+                            <textarea class="form-control" id="Note" name="Note" cols="30" rows="4" placeholder="please input text." ></textarea>
+                        </div>
+                                                                    
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary waves-effect waves-light"><i class="fa fa-save me-1"></i>Save</button>
+                        <button type="button" class="btn btn-danger waves-effect" data-bs-dismiss="modal"><i class="fa fa-times me-1"></i>Close</button>
+                    
+                    </div>
+                </form>
+            </div><!-- /.modal-content -->
+        
+        
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+@section scripts {
+<script type="text/javascript">     
+   $(".imageuploadinput").on("change", function(e) {
+        const files = e.target.files[0];
+        var targetElement = this;
+        if (files) {
+            const fileReader = new FileReader();
+            fileReader.readAsDataURL(files);
+            fileReader.addEventListener("load", function() {
+                $(targetElement).closest(".image_div").find(".imageupload-preview").html(`<img src="${this.result}" />`);
+            });
+        }
+    });
+    function add_element(){
+        $("#add_element_title").show();
+        $("#edit_element_title").hide();
+        $("#element_modal #element_id").val("");
+        $("#element_modal #Label").val("");
+        $("#element_modal #Type").val("");
+        $("#element_modal #Note").val("");
+        $("#element_modal #Required").val(0);
+        
+        $("#element_modal").modal("show");
+    }
+    $("#elementform").submit(function (e) {
+        event.preventDefault(); //prevent default action 
+        var post_url = $(this).attr("action"); //get form action url
+        var form_data = $(this).serialize();
+        $.ajax({
+            type: "POST",
+            url: post_url,
+            data: form_data,
+            dataType: "text",
+            success: function (msg) {
+                $("#element_modal").modal("hide");
+                var rep = JSON.parse(msg);
+                if (rep.status == 1) {
+                    swal({
+                        title: "Success!",
+                        text: rep.message,
+                        icon: "success",
+                    }).then((result) => {
+                        location.reload();
+                    });
+                } else {
+                    swal({
+                        title: "Fail!",
+                        text: rep.message,
+                        icon: "error",
+                    });
+                }
+            }
+        });
+    })
+    function onEditFormElement(id){
+         $.ajax({
+            type: "POST",
+            url: '/admin/forms/getFormElement',
+            data: {Id:id},
+            success: function (data) {
+                $("#add_element_title").hide();
+                $("#edit_element_title").show();
+                $("#element_modal #element_id").val(data.data.id);
+                $("#element_modal #Label").val(data.data.label);
+                $("#element_modal #Type").val(data.data.type);
+                $("#element_modal #Note").val(data.data.note);
+                 $("#element_modal #Required").val(data.data.required);
+                $("#element_modal").modal("show");         
+            }
+        });
+    }
+</script>
+}

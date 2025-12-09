@@ -1,0 +1,96 @@
+﻿@model MYSC.Models.Division
+@{
+    Layout="_AdminLayout";
+    ViewData["Title"] = "Create Slider Photo";
+} 
+ <div class="page-content">
+    <div class="container-fluid">
+        <!-- start page title -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-flex align-items-center justify-content-between">
+                    <h4 class="mb-0">Create Slider Photo</h4>
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="/admin/dashboard"><i class="fa fa-home me-1"></i>Langauges</a></li>
+                            <li class="breadcrumb-item"><a asp-action="index" asp-controller="divisions">Sections</a></li>
+                            <li class="breadcrumb-item active">Create Slider Photo</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->         
+        <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                       <div class="card-header bg-primary">
+                            <h4 class="card-title text-white mb-0"><i class="fa fa-plus me-1"></i>Create Slider Photo</h4>
+                        </div>
+                        <div class="card-body">
+                            @if(TempData["message"] != null){ 
+                                 <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="uil uil-check me-2"></i>
+                                    @TempData["message"]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                    </button>
+                                </div>
+                            }
+                            <form id="create_form"  method="post" asp-action="DetailSave" asp-controller="divisions" enctype="multipart/form-data">
+                                 <input type="hidden" name="DivisionId" value="@Html.DisplayFor(modelItem => Model.Id)"/>
+                                <div class="row">
+                                    <div class="col-md-12"> 
+                                        <div class="mb-3 ">
+                                            <label for="example-text-input" class="col-form-label">Title<span class="text-danger">*</span></label>
+                                             <input class="form-control" id="title" name="Title" type="text" placeholder="please input title" >
+                                        </div>
+                                        <div class="mb-3 ">
+                                            <label for="example-text-input" class="col-form-label">HyperLink</label> 
+                                            <input class="form-control" id="HyperLink" name="HyperLink"  type="url" placeholder="please input HyperLink" >
+                                        </div>
+                                         <div class="mb-2 image_div">
+                                            <div style="width:300px" >
+                                                <label for="formFile" class="form-label">Please Upload Photo <span class="text-danger">*</span></label>
+                                                <input class="form-control imageuploadinput" name="Photo" type="file" id="formFile">   
+                                            </div>
+                                            <div id="preview-image" class="imageupload-preview">
+                                                <div class="vertical-center">New Image</div>
+                                            </div>                                  
+                                        </div>  
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="mb-1">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                             <button type="submit" class="btn btn-primary waves-effect waves-light"><i class="fa fa-save me-1"></i>Save</button>
+                                        </div>
+                                        <div class="col-md-6 text-end">
+                                           <a href="/admin/divisions/edit/@Html.DisplayFor(modelItem => Model.Id)" class="btn btn-danger waves-effect waves-light"><i class="fa fa-times me-1"></i>Cancel</a>
+                                        </div>
+                                    </div>
+                                </div> 
+                            </form>
+                        </div>
+                    </div>
+                </div> <!-- end col -->
+            </div>
+        <!-- end row -->
+    </div> <!-- container-fluid -->
+</div>
+
+@section scripts {
+<script type="text/javascript">     
+   $(".imageuploadinput").on("change", function(e) {
+        const files = e.target.files[0];
+        var targetElement = this;
+        if (files) {
+            const fileReader = new FileReader();
+            fileReader.readAsDataURL(files);
+            fileReader.addEventListener("load", function() {
+                $(targetElement).closest(".image_div").find(".imageupload-preview").html(`<img src="${this.result}" />`);
+            });
+        }
+    });
+</script>
+}

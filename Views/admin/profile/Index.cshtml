@@ -1,0 +1,104 @@
+﻿@model MYSC.Models.User
+@{
+    Layout="_AdminLayout";
+    ViewData["Title"] = "Profile";
+}
+  
+ <div class="page-content">
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-flex align-items-center justify-content-between">
+                    <h4 class="mb-0">Profile</h4>
+
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="/admin/dashboard"><i class="fa fa-home me-1"></i>Langauges</a></li>
+                            <li class="breadcrumb-item active">Profile</li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->         
+        <div class="row">
+            <div class="col-12">
+                <form id="profile_form" asp-action="Update" asp-controller="profile" method="post">
+                    <div class="card">
+                        <div class="card-header bg-primary"> 
+                            <h4 class="card-title mb-0 text-white"><i class="uil uil-user"></i> Profile</h4>
+                            </div>
+                        <div class="card-body">
+                            @if(TempData["message"] != null){ 
+                                 <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="uil uil-check me-2"></i>
+                                    @TempData["message"]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                    </button>
+                                </div>
+                            }
+                            <div class="my-3 row">
+                                <label for="example-text-input" class="col-md-2 col-form-label">Name <span class="text-danger">*</span></label>
+                                <div class="col-md-10">
+                                    <input class="form-control" asp-for="Name" type="text"  placeholder="Please input Name" required>
+                                </div>
+                            </div>
+                            <div class="mb-3 row">
+                                <label for="example-search-input" class="col-md-2 col-form-label">Email <span class="text-danger">*</span></label>
+                                <div class="col-md-10">
+                                    <input class="form-control" asp-for="Email" type="email"  placeholder="Please input Email" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="row">
+                                <div class="col-md-12 text-end">
+                                    <button type="submit" class="btn btn-primary waves-effect waves-light w-md"><i class="fa fa-save me-1"></i>Submit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div> <!-- end col -->
+            <div class="col-12">
+                <form id="changepass_form" asp-action="changePass" asp-controller="profile" method="post">
+                    <div class="card">
+                        <div class="card-header bg-primary"> 
+                            <h4 class="card-title mb-0 text-white"><i class="uil uil-lock-alt"></i> Change Password</h4>
+                            </div>
+                        <div class="card-body"> 
+                            <div class="my-3 row">
+                                <label for="example-text-input" class="col-md-2 col-form-label">Old Password <span class="text-danger">*</span></label>
+                                <div class="col-md-10">
+                                    <input class="form-control" name="OldPassword" type="text"  placeholder="Please input Old Password" required>
+                                </div>
+                            </div>
+                            <div class="mb-3 row">
+                                <label for="example-text-input" class="col-md-2 col-form-label">New Password <span class="text-danger">*</span></label>
+                                <div class="col-md-10">
+                                    <input class="form-control" name="NewPassword" type="text"  placeholder="Please input New Password" required>
+                                </div>
+                            </div>
+                            <div class="mb-3 row">
+                                <label for="example-text-input" class="col-md-2 col-form-label">Password Confirm <span class="text-danger">*</span></label>
+                                <div class="col-md-10">
+                                    <input class="form-control" name="ConfirmPassword" type="text"  placeholder="Please input New Password again" required>
+                                </div>
+                            </div>                                                     
+                        </div>
+                        <div class="card-footer">
+                            <div class="row">
+                                <div class="col-md-12 text-end">
+                                    <button type="submit" class="btn btn-primary waves-effect waves-light w-md"><i class="fa fa-save me-1"></i>Submit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div> 
+</div>

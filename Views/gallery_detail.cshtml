@@ -1,0 +1,161 @@
+﻿@model MYSC.Models.Gallery
+@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }   
+    public async Task<String> GetInfo(string info)
+    {
+        var Webconfig = await _context.Webconfig.ToListAsync();
+        var valid_data = Webconfig.Where(x => x.Item == info).FirstOrDefault();
+        string returndata = "";
+        if (valid_data != null)
+        {
+            returndata = valid_data.Content;
+        }
+        return returndata;
+    }
+}
+@{
+    Layout="_Layout";
+    ViewData["Title"] = @Html.DisplayFor(modelItem => Model.Title);
+}
+<title>MYSC Analytics</title>
+<meta name="description" content="">
+<link rel="canonical" href="@await GetInfo("Domain")/about">
+<style>
+    .card-img{
+        height: 250px;     
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+   .view-demo-wrap {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    left: 0;
+    cursor: pointer;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,.72);
+    transition: all ease .3s;
+}
+.view-demo {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    position: absolute;
+    background: #23282d;
+    background: rgba(0,0,0,.7);
+    color: #fff;
+    text-shadow: 0 1px 0 rgba(0,0,0,.6);
+    -webkit-font-smoothing: antialiased;
+    font-weight: 600;
+    padding: 0.5em 1em;
+    text-align: center;
+    -webkit-border-radius: 3px;
+    border-radius: 3px;
+    -webkit-transition: opacity .1s ease-in-out;
+    transition: opacity .1s ease-in-out;
+}
+
+</style>
+<div class="container-fluid px-0">
+        <main class="mt-10" role="main">
+            <section>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 mt-4">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb pl-0 bg-white">
+                                    <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                                     <li class="breadcrumb-item"><a asp-area="" asp-controller="gallery" asp-action="Index">Our Gallery</a></li>
+                                     <li class="breadcrumb-item active" aria-current="page">@Html.DisplayFor(modelItem => Model.Title)</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+   <div class="container-fluid px-0">
+        <main role="main">
+            <section class="pb-10 mt-3">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12"  data-aos="fade-right">
+                            <h1 class="mb-0"  data-aos="fade-left">
+                                 @Html.DisplayFor(modelItem => Model.Title)
+                            </h1>
+                            <div  data-aos="fade-left">
+                                <p class="mt-1 text-detail">
+                                     @Html.Raw(Model.Text)
+                                 </p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="row match-height justify-content-center">
+                        @foreach (var item in  Model.GalleryDetails)
+                        {
+                            <div class="col-md-3 px-0">
+                                <div class="card card-item card-shadow" style="width:100%">
+                                    <div class="card-body p-0">
+                                        <div class="card-img" data-img="gallery/@Html.DisplayFor(modelItem => item.Photo)" style="background-image:url('/uploads/gallery/@Html.DisplayFor(modelItem => item.Photo)');">
+                                            <span class="view-demo-wrap">
+											    <span class="view-demo"> Quick View </span>
+										    </span>
+                                        </div>                                           
+                                    </div>
+                                </div>
+                            </div> 
+                        }
+                    </div>
+                   
+                </div>
+            </section>
+        </main>
+    </div>
+    <div class="modal" id="gallery_view" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0" style="background: transparent;">   
+            <div class="modal-header border-0">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+          <div class="modal-body p-0 text-center">             
+             <img class="img-fluid text-center" id="view_img_url" src="" style="width:100%"/>
+          </div>          
+        </div>
+      </div>
+    </div>
+   @section scripts {
+<script type="text/javascript">
+   $(".card-img").hover(function(){
+      $(this).find(".view-demo-wrap").css("opacity", "1");
+      $(this).find(".view-demo-wrap").css("visibility", "visible");
+       $(this).find(".view-demo-wrap").css("background", "rgba(0,0,0,.4)");
+      }, function(){
+      $(this).find(".view-demo-wrap").css("opacity", "0");
+      $(this).find(".view-demo-wrap").css("visibility", "hidden");
+    });
+    $(".view-demo").on("click", function(e){
+        var uri = $(this).closest('.card-img').data("img");
+        var url = "/uploads/" + uri;
+        $("#view_img_url").attr("src", url);
+        $("#gallery_view").modal("show");
+    });
+</script>
+}

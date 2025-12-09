@@ -1,0 +1,88 @@
+﻿@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }   
+    public async Task<String> GetInfo(string info)
+    {
+        var Webconfig = await _context.Webconfig.ToListAsync();
+        var valid_data = Webconfig.Where(x => x.Item == info).FirstOrDefault();
+        string returndata = "";
+        if (valid_data != null)
+        {
+            returndata = valid_data.Content;
+        }
+        return returndata;
+    }
+}
+@{
+    Layout="_Layout";
+    ViewData["Title"] = "Cookies Policy";
+}
+<title>MYSC Analytics</title>
+<meta name="description" content="">
+<link rel="canonical" href="@await GetInfo("Domain")/about">
+<div class="container-fluid px-0">
+        <main class="mt-10" role="main ">
+            <section>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 mt-4">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb pl-0 bg-white">
+                                    <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">Cookies Policy</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div class="container-fluid px-0">
+        <main role="main ">
+            <section class="pb-10 mt-3">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h2>
+                                Cookies Policy
+                            </h2>
+                        </div>
+                    </div>
+                    <div class="row mt-3 ">
+                        <div class="col-md-12 ">
+                            <p class="text-detail mb-5">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make
+                                a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing
+                                Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+                            <p class="text-detail mb-5">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make
+                                a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing
+                                Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+                            <p class="text-detail mb-5">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make
+                                a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing
+                                Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+                            <p class="text-detail mb-5">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make
+                                a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing
+                                Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+                            <p class="text-detail mb-5">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make
+                                a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing
+                                Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+                            <p class="text-detail">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make
+                                a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing
+                                Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>

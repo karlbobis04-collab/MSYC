@@ -1,0 +1,140 @@
+﻿@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }
+    public async Task<String> GetUrl(string SocialId)
+    {
+        var socials = await _context.Socials.ToListAsync();
+        var validtext = socials.Where(x => x.SocialId == SocialId).FirstOrDefault();
+        string returndata = "";
+        if (validtext != null)
+        {
+            returndata = validtext.SocialUrl;
+        }
+        return returndata;
+    }
+    public async Task<String> GetInfo(string Info)
+    {
+        var configs = await _context.Webconfig.ToListAsync();
+        var validtext = configs.Where(x => x.Item == Info).FirstOrDefault();
+        string returndata = "";
+        if (validtext != null)
+        {
+            returndata = validtext.Content;
+        }
+        return returndata;
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - @await GetInfo("HeadTitle")</title>   
+    <meta name="title" content="@await GetInfo("HeadTitle")">
+    <meta name="description" content="@await GetInfo("Seo")">
+    <meta name="keywords" content="@await GetInfo("KeyWord")">
+    <link type="image/x-icon" rel="icon" href="~/img/favicon.ico">
+    <link href="~/admin/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href='~/admin/css/imageuploadify.min.css' rel='stylesheet' type='text/css'>
+    <!-- Responsive datatable examples -->
+    <link href="~/admin/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />  
+    <link href="~/admin/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" asp-append-version="true"  />
+    <!-- Icons Css -->
+    <link href="~/admin/css/icons.min.css" rel="stylesheet" type="text/css" asp-append-version="true"  />
+    <!-- App Css-->
+    <link href="~/admin/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" asp-append-version="true"  />
+    <link href="https://unicons.iconscout.com/release/v3.0.0/css/line.css" rel="stylesheet">
+    <link rel="stylesheet" href=" https://netdna.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<style>
+    body[data-sidebar=dark] .navbar-brand-box .logo-dark {
+        display: block;
+    }
+
+    .table {
+        vertical-align: middle;
+    }
+    .modal-content{
+        border:unset;
+    }
+   .imageupload-preview{
+        max-width:250px;
+        min-height:200px;
+        border:2px dashed #333;
+        margin-top:15px;
+      }
+   .imageupload-preview div, #idcard-preview div, #contracts-preview div {
+        margin-top: 100px;
+        margin-bottom: 100px;
+        width: 100%;
+        text-align: center;
+        font-size: 24px;
+    }
+    .imageupload-preview img, #idcard-preview img, #contracts-preview img {
+        width: 100%;
+        height: auto;
+    }
+    .col-form-label {
+        padding-bottom:0px;
+    }
+    hr {
+        margin: 0.5rem 0;
+        color: rgba(0,0,0,.5);
+    }
+</style>
+<body class="" data-layout-mode="light" data-topbar="light" data-sidebar="dark" data-layout-size="fluid" data-sidebar-size="lg">
+        <div id="layout-wrapper">
+             @Html.Partial("_PageTopBar")
+             @Html.Partial("_VerticalMenu")
+            <div class="main-content">
+               
+                @RenderBody()    
+                <footer class="footer">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-sm-12">
+                               Copyright &copy; @DateTime.Now.Year. @await GetInfo("FooterTitle")
+                            </div>                            
+                        </div>
+                    </div>
+                </footer>
+             </div>
+        </div>
+    
+        <div class="rightbar-overlay"></div>
+        <script src="~/admin/libs/jquery/jquery.min.js"></script>
+        
+        <script src="~/admin/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+         
+        
+        <script src="~/admin/libs/metismenu/metisMenu.min.js"></script>
+        <script src="~/admin/libs/simplebar/simplebar.min.js"></script>
+        <script src="~/admin/libs/node-waves/waves.min.js"></script>
+         <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+        <script src="~/admin/libs/waypoints/lib/jquery.waypoints.min.js"></script>
+        <script src="~/admin/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+        <script src="~/admin/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+    
+        <!-- App js -->
+        <script src="~/js/admin.js" ></script>
+        <script src="~/admin/js/app.js"></script>
+        <script src="~/admin/js/imageuploadify.min.js"></script>
+        
+        @await RenderSectionAsync("Scripts", required: false)
+        <script>
+          
+        </script>
+</body>
+</html>

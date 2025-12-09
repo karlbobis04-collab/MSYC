@@ -1,0 +1,82 @@
+﻿@model MYSC.Models.New
+@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }  
+    public async Task<String> GetInfo(string info)
+    {
+        var Webconfig = await _context.Webconfig.ToListAsync();
+        var valid_data = Webconfig.Where(x => x.Item == info).FirstOrDefault();
+        string returndata = "";
+        if (valid_data != null)
+        {
+            returndata = valid_data.Content;
+        }
+        return returndata;
+    }
+}
+@{
+    Layout="_Layout";
+    ViewData["Title"] = @Html.DisplayFor(modelItem => Model.Title);
+}
+<title>MYSC Analytics</title>
+<meta name="description" content="">
+<link rel="canonical" href="@await GetInfo("Domain")/about">
+<div class="container-fluid px-0">
+        <main class="mt-10" role="main ">
+            <section>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 mt-4">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb pl-0 bg-white">
+                                    <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                                     <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Index">News</a></li>
+                                     <li class="breadcrumb-item active" aria-current="page">@Html.DisplayFor(modelItem => Model.Title)</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+   <div class="container-fluid px-0">
+        <main role="main ">
+            <section class="pb-10 mt-3">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-md-12 mt-5 ">
+                            <h1 class="text-center">
+                                 @Html.DisplayFor(modelItem => Model.Title)
+                            </h1>
+                            <p class="text-right">@Html.DisplayFor(modelItem => Model.PublishDate)</p>
+                        </div>                        
+                        <div class="col-md-12 mt-3">
+                            <div class="text-center  mx-5">
+                                <img src="~/uploads/news/@Html.DisplayFor(modelItem => Model.ImageUrl)" alt="" class=" img-fluid">
+                            </div>
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <div>
+                                <p class="mt-3 text-detail">
+                                    @Html.Raw(Model.Text)
+                                 </p>
+                            </div>                           
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+ 

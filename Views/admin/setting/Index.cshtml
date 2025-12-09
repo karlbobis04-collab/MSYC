@@ -1,0 +1,192 @@
+﻿@model MYSC.Models.SettingModel
+@{
+    Layout="_AdminLayout";
+    ViewData["Title"] = "General Information";
+}
+  
+ <div class="page-content">
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-flex align-items-center justify-content-between">
+                    <h4 class="mb-0">General Information</h4>
+
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="/admin/dashboard"><i class="fa fa-home me-1"></i>Langauges</a></li>
+                            <li class="breadcrumb-item active">General Information</li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->         
+        <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                       <div class="card-header bg-primary">
+                            <h4 class="card-title text-white mb-0"><i class="fa fa-envelope me-1"></i>General Information</h4>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-title-desc">Please input General information</p>
+                            @if(TempData["message"] != null){ 
+                                 <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="uil uil-check me-2"></i>
+                                    @TempData["message"]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                    </button>
+                                </div>
+                            }
+                            <form asp-action="Update" asp-controller="setting" method="post" enctype="multipart/form-data">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5>Site Information</h5> 
+                                        <hr>
+                                        <div class="mb-3">
+                                            <label for="example-text-input" class="col-form-label">Site Name <span class="text-danger">*</span></label>
+                                            <input class="form-control" name="SiteName" value="@Model.SiteName" type="text"  placeholder="Please Enter Site Name" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="example-text-input" class="col-form-label">Title <span class="text-danger">*</span></label>
+                                            <input class="form-control" name="HeadTitle" value="@Model.HeadTitle" type="text"  placeholder="Please Enter Title" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="example-text-input" class="col-form-label">KeyWord</label>
+                                            <input class="form-control" name="KeyWord" value="@Model.KeyWord" type="text"  placeholder="Please Enter KeyWord" >
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="example-search-input" class="col-form-label">Description</label>
+                                            <textarea class="form-control" id="Seo" name="Seo" value="@Model.Seo" placeholder="please input content" cols="30" rows="3"  >@Model.Seo</textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="example-search-input" class="col-form-label">Footer Title <span class="text-danger">*</span></label>
+                                            <textarea class="form-control" id="FooterTitle" name="FooterTitle" required value="@Model.FooterTitle" placeholder="please input content" cols="30" rows="3"  >@Model.FooterTitle</textarea>
+                                        </div>
+                                        <div class="mb-3 image_div">
+                                            <div style="width:300px" >
+                                                <label for="formFile" class="form-label">Please Upload Logo <span class="text-danger">*</span></label>
+                                                <input class="form-control imageuploadinput" name="Logo" type="file" id="formFile">   
+                                            </div>
+                                            <div id="preview-image" class="imageupload-preview">
+                                                @if (Model.Logo != null)
+                                                {
+                                                    <img src="~/img/@Model.Logo" />
+                                                }
+                                                else
+                                                {
+                                                     <div class="vertical-center">Logo Image</div>
+                                                }
+                                   
+                                            </div>                                  
+                                        </div>
+                                        <h5>File Upload For ONline Form</h5>
+                                        <hr>
+                                        <div class="mb-3">
+                                            <label for="example-search-input" class="col-form-label">Max File upload Size(MB)<span class="text-danger">*</span></label>
+                                        <input class="form-control" name="MaxFileSize" value="@Model.MaxFileSize" type="number" step="0.1" min="0.1" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5>Office Address</h5> 
+                                        <hr>
+                                        <div class="mb-2"> 
+                                            <label for="example-text-input" class="col-form-label">Street <span class="text-danger">*</span></label>
+                                                <input class="form-control" id="Street" name="Street" value="@Model.Street" type="text" placeholder="Enter Street" required>
+                                        </div>
+                                            <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">City <span class="text-danger">*</span></label>
+                                                <input class="form-control" id="City" name="City" value="@Model.City" type="text" placeholder="Enter City" required>
+                                        </div>
+                                            <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Country <span class="text-danger">*</span></label>
+                                                <input class="form-control" id="Country" name="Country" value="@Model.Country" type="text" placeholder="Enter Country" required>
+                                        </div>
+                                        <h5 class="mt-5">Contact Detail</h5> 
+                                        <hr>
+                                        <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Tell <span class="text-danger">*</span></label>
+                                                <input class="form-control" id="Tell" name="Tell" value="@Model.Tell" type="text" placeholder="Enter Tell" required>
+                                        </div>
+                                            <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Email <span class="text-danger">*</span></label>
+                                                <input class="form-control" id="Email" name="Email" value="@Model.Email" type="email" placeholder="Enter Email" required>
+                                        </div>
+                                        <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Fax <span class="text-danger">*</span></label>
+                                                <input class="form-control" id="Fax" name="Fax" value="@Model.Fax" type="text" placeholder="Enter Fax"  required>
+                                        </div>
+                                        <h5 class="mt-5">Social Information</h5> 
+                                        <hr>
+                                        <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Facebook <span class="text-danger">*</span></label>
+                                                <input class="form-control" id="Facebook" name="Facebook" value="@Model.Facebook" type="text" placeholder="Enter Facebook Url" >
+                                        </div>
+                                        <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Youtube <span class="text-danger">*</span></label>
+                                                <input class="form-control" id="Youtube" name="Youtube" value="@Model.Youtube" type="text" placeholder="Enter Youtube Url" >
+                                        </div>
+                                        <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Instagram <span class="text-danger">*</span></label>
+                                                <input class="form-control" id="Intgram" name="Intgram" value="@Model.Intgram" type="text" placeholder="Enter Instagram Url" >
+                                        </div>
+                                    </div>
+                                </div>                               
+                                
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h5>Google Information</h5>
+                                    </div>
+                                </div>
+                                <hr>
+                                 <div class="row">
+                                    <div class="col-md-6 mb-2">
+                                        <label for="example-text-input" class="col-form-label">Google SiteKey <span class="text-danger">*</span></label>
+                                        <input class="form-control" id="SiteKey" name="SiteKey" value="@Model.SiteKey" type="text" placeholder="Enter SiteKey">
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label for="example-text-input" class="col-form-label">Google SecretKey <span class="text-danger">*</span></label>
+                                        <input class="form-control" id="SecretKey" name="SecretKey" value="@Model.SecretKey" type="text" placeholder="Enter SecretKey">
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label for="example-text-input" class="col-form-label">Google Code <span class="text-danger">*</span></label>
+                                        <input class="form-control" id="GoogleCode" name="GoogleCode" value="@Model.GoogleCode" type="text" placeholder="Enter GoogleCode">
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label for="example-text-input" class="col-form-label">Domain <span class="text-danger">*</span></label>
+                                        <input class="form-control" id="Domain" name="Domain" value="@Model.Domain" type="text" placeholder="https://demo.com...">
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="mb-3 row">
+                                    <div class="col-md-12">
+                                        <button type="submit" class="btn btn-primary waves-effect waves-light w-md"><i class="fa fa-save me-1"></i>Submit</button>
+                                    </div>
+                                </div>  
+                            </form>
+                                                    
+                        </div>
+                    </div>
+                </div> <!-- end col -->
+            </div>
+        <!-- end row -->
+                        
+    </div> <!-- container-fluid -->
+</div>
+@section scripts {
+<script type="text/javascript">     
+   $(".imageuploadinput").on("change", function(e) {
+        const files = e.target.files[0];
+        var targetElement = this;
+        if (files) {
+            const fileReader = new FileReader();
+            fileReader.readAsDataURL(files);
+            fileReader.addEventListener("load", function() {
+                $(targetElement).closest(".image_div").find(".imageupload-preview").html(`<img src="${this.result}" />`);
+            });
+        }
+    });
+</script>
+}

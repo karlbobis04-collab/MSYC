@@ -1,0 +1,108 @@
+﻿@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }
+    public async Task<String> GetInfo(string info)
+    {
+        var Webconfig = await _context.Webconfig.ToListAsync();
+        var valid_data = Webconfig.Where(x => x.Item == info).FirstOrDefault();
+        string returndata = "";
+        if (valid_data != null)
+        {
+            returndata = valid_data.Content;
+        }
+        return returndata;
+    }
+}
+@{
+    Layout="_Layout";
+}
+<title>MYSC - Terms & Conditions</title>
+<meta name="description" content="">
+<link rel="canonical" href="@await GetInfo("Domain")/about">
+<div class="container-fluid px-0">
+        <main class="mt-10" role="main ">
+            <section>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 mt-4">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb pl-0 bg-white">
+                                    <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">Terms & Conditions</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div class="container-fluid px-0">
+        <main role="main ">
+            <section class="pb-10 mt-3">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h2>
+                                Terms & Conditions
+                            </h2>
+                        </div>
+                    </div>
+                    <div class="row mt-3 ">
+                        <div class="col-md-12 ">
+                        <p class="text-detail">Welcome to the Ministry of Youth, Sports and Community Empowerment!</p>
+                        <p class="text-detail">These terms and conditions outline the rules and regulations for the use of Ministry of Youth, Sports and Community Empowerment's Website, located at  https://www.mysce.gov.bb/.</p>
+                        <p class="text-detail">By accessing this, the Ministry of Youth, Sports and Community Empowerment’s website, we assume you accept these terms and conditions. Do not continue to use this website if you do not agree to take all of the Terms and Conditions stated on this page.</p>
+                            <p class="text-detail">
+                            The following terminology applies to these Terms and Conditions, Privacy Statement and Disclaimer Notice and all Agreements: "Client", "You" and "Your" refers to you, the person logged onto this website and compliant to the Company’s terms and conditions.
+                            "The Company", "Ourselves", "We", "Our" and "Us", refers to the Ministry of Youth, Sports and Community Empowerment. "Party", "Parties", or "Us", refers to both the Client and ourselves. All terms refer to the offer, acceptance and consideration of payment 
+                            necessary to undertake the process of our assistance to the Client in the most appropriate manner for the express purpose of meeting the Client’s needs in respect of provision of the Company’s stated services, in accordance with and subject to, prevailing laws of 
+                            Barbados. Any use of the above terminology or other words in the singular, plural, capitalization and/or he/she or they, are taken as interchangeable and therefore as referring to same.
+                        </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h3>
+                                License
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="row mt-3 ">
+                        <div class="col-md-12 ">
+                        <p class="text-detail">Unless otherwise stated, the Ministry of Youth, Sports and Community Empowerment and/or its licensors own the intellectual property rights for all material on this website. All intellectual property rights are reserved.
+                             You may access this from the Ministry of Youth, Sports and Community Empowerment for your own personal use subjected to restrictions set in these terms and conditions.</p>
+                            <p class="text-detail mb-0">You must not:</p>
+                        <p class="text-detail mb-0">&#8729; Republish material from the Ministry of Youth, Sports and Community Empowerment</p>
+                        <p class="text-detail mb-0">&#8729; Sell, rent or sub-license material from the Ministry of Youth, Sports and Community Empowerment</p>
+                        <p class="text-detail mb-0">&#8729; Reproduce, duplicate or copy material from the Ministry of Youth, Sports and Community Empowerment</p>
+                        <p class="text-detail">&#8729; Redistribute content from the Ministry of Youth, Sports and Community Empowerment</p>
+
+                        <p class="text-detail">This Agreement shall begin on the date hereof.  Parts of this website offer an opportunity for users to post and exchange opinions and information in certain areas of the website. The Ministry of Youth, Sports and Community 
+                            Empowerment does not filter, edit, publish or review comments prior to their presence on the website. Comments do not reflect the views and opinions of the Ministry of Youth, Sports and Community Empowerment, its agents and/or affiliates. Comments
+                            reflect the views and opinions of the person who post their views and opinions. To the extent permitted by applicable laws, the Ministry of Youth, Sports and Community Empowerment shall not be liable for the Comments or for any liability, damages or 
+                            expenses caused and/or suffered as a result of any use of and/or posting of and/or appearance of the Comments on this website.</p>
+                            <p class="text-detail">Ministry of Youth, Sports and Community Empowerment. reserves the right to monitor all Comments and to remove any Comments which can be considered inappropriate, offensive or causes breach of these Terms and Conditions. You
+                                warrant and represent that:</p>
+                            <p class="text-detail mb-0">&#8729; You are entitled to post the Comments on our website and have all necessary licenses and consents to do so;</p>
+                            <p class="text-detail mb-0">&#8729; The Comments do not invade any intellectual property right, including without limitation copyright, patent or trademark of any third party;</p>
+                            <p class="text-detail mb-0">&#8729; The Comments do not contain any defamatory, libelous, offensive, indecent or otherwise unlawful material which is an invasion of privacy</p>
+                            <p class="text-detail">&#8729; The Comments will not be used to solicit or promote business or custom or present commercial activities or unlawful activity.</p>
+                            <p class="text-detail">You hereby grant Ministry of Youth, Sports and Community Empowerment. a non-exclusive license to use, reproduce, edit and authorize others to use, reproduce and edit any of your Comments in any and all forms, formats or media.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>

@@ -1,0 +1,142 @@
+﻿@model MYSC.Models.OnlineFormDataView
+@using Microsoft.EntityFrameworkCore
+@using System.Collections.Generic;
+@using System.Web;
+@inject CompanyDBContext _context
+@{
+    Layout="_AdminLayout";
+    ViewData["Title"] = "View Online Form";
+    
+}
+@functions{
+    public async Task<String> GetFormInfo(int OnlineFormDataId, int Key)
+    {
+        var onlineFormDataDetails = await _context.OnlineFormDataDetails.ToListAsync();
+        var validtext =  onlineFormDataDetails.Where(x => x.OnlineFormDataId == OnlineFormDataId).Where(y => y.Key == Key.ToString()).FirstOrDefault();
+        string returndata = "";
+        if (validtext != null)
+        {
+            returndata = validtext.Value.ToString();
+        }
+        return returndata;
+    }
+    public async Task GetFormFileInfo(int Id,  int OnlineFormDataId, int Key)
+    {
+        var onlineFormDataDetails = await _context.OnlineFormDataDetails.ToListAsync();
+        var validtext = onlineFormDataDetails.Where(x => x.OnlineFormDataId == OnlineFormDataId).Where(y => y.Key == Key.ToString()).FirstOrDefault();
+        if (validtext != null)
+        {
+            string value = validtext.Value.ToString();
+            string[] files_names = value.Split(',');
+            foreach (var file_name in files_names)
+            {
+                <a target='bank' style='margin-right:10px' href='/uploads/forms_data/@Id.ToString()/@file_name'>@file_name</a>
+            }
+        }
+    }
+}
+ <div class="page-content">
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-flex align-items-center justify-content-between">
+                    <h4 class="mb-0">View Online Form</h4>
+
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="/admin/dashboard"><i class="fa fa-home me-1"></i>Langauges</a></li>
+                            <li class="breadcrumb-item"><a asp-action="index" asp-controller="forms">Online Forms</a></li>
+                            <li class="breadcrumb-item active">View Online Form</li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->         
+        <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                       <div class="card-header bg-primary">
+                            <h4 class="card-title text-white mb-0"><i class="fa fa-eye me-1"></i>@Model.Title</h4>
+                        </div>
+                        <div class="card-body">
+                            @if(TempData["message"] != null){ 
+                                 <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="uil uil-check me-2"></i>
+                                    @TempData["message"]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                    </button>
+                                </div>
+                            }                           
+                            <table id="social_table" class="table table-bordered table-striped dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                <thead class="bg-primary text-white">
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Detail</th>
+                                    </tr>
+                                </thead>       
+                            
+                                <tbody>                                    
+                                      @foreach (var item in Model.onlineFormDatas)
+                                     {
+                                       <tr>
+                                           <td>@Html.DisplayFor(modelItem => item.CreatedAt)</td>
+                                           <td>
+                                               @foreach (var section in Model.onlineFormSections)
+                                                 {
+                                                    <div class="row">
+                                                       <div class="col-md-12">
+                                                           <h5 class="mt-3 mb-1 text-primary" style="text-decoration:underline">@Html.DisplayFor(modelItem => section.Title)</h5>
+                                                       </div>
+                                                   </div> 
+                                                   <div class="row">
+                                                       @foreach (var element in section.Elements)
+                                                        {
+                                                        <div class="col-md-6">
+                                                            @if (element.Type=="File")
+                                                            {
+                                                                <p class="mb-0">@Html.DisplayFor(modelItem => element.Label): @{
+                                                                        await GetFormFileInfo(Model.Id, @item.Id, @element.Id);
+                                                                    }</p>
+
+                                                            }
+                                                            else
+                                                            {
+                                                                <p class="mb-0">@Html.DisplayFor(modelItem => element.Label): <strong>@await GetFormInfo(@item.Id, @element.Id)</strong></p>
+
+                                                            }
+                                                        </div>
+                                                        }
+                                                   </div>
+                                                 }
+                                           </td>
+                                       </tr>  
+                                     } 
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div> <!-- end col -->
+            </div>
+        <!-- end row -->
+    </div> <!-- container-fluid -->
+</div>
+
+@section scripts {
+<script type="text/javascript">     
+   $(".imageuploadinput").on("change", function(e) {
+        const files = e.target.files[0];
+        var targetElement = this;
+        if (files) {
+            const fileReader = new FileReader();
+            fileReader.readAsDataURL(files);
+            fileReader.addEventListener("load", function() {
+                $(targetElement).closest(".image_div").find(".imageupload-preview").html(`<img src="${this.result}" />`);
+            });
+        }
+    });
+</script>
+}

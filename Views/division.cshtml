@@ -1,0 +1,98 @@
+﻿@model IEnumerable<MYSC.Models.Division>
+@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    } 
+    public async Task<String> GetInfo(string info)
+    {
+        var Webconfig = await _context.Webconfig.ToListAsync();
+        var valid_data = Webconfig.Where(x => x.Item == info).FirstOrDefault();
+        string returndata = "";
+        if (valid_data != null)
+        {
+            returndata = valid_data.Content;
+        }
+        return returndata;
+    }
+}
+@{
+    Layout="_Layout";
+    ViewData["Title"] = "Our Sections";
+}
+<style>
+    .card-img{
+    height: 250px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    }
+</style>
+<title>Our Sections – Departments & Units | Ministry of Youth, Sports & Community Empowerment</title>
+<meta name="description" content="Explore the Ministry’s divisions and departments — including Youth Affairs, Sports, Community Development, Programmes, Administration, and national service units.">
+<link rel="canonical" href="@await GetInfo("Domain")/division">
+<div class="container-fluid px-0">
+        <main class="mt-10" role="main ">
+            <section>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 mt-4">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb pl-0 bg-white">
+                                    <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">Our Sections</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div class="container-fluid px-0">
+        <main role="main ">
+            <section class="pb-10 mt-3">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h2 class="text-center" data-aos="fade-up">
+                                Our Sections Programme
+                            </h2>
+                        </div>
+                    </div>
+                    <div class="row match-height justify-content-center">
+                        @foreach (var item in Model)
+                        {
+                            <div class="col-md-4 my-3" data-aos="flip-left">
+                                <a href="/division_detail/@Html.DisplayFor(modelItem => item.Id)">
+                                    <div class="card card-item card-shadow" style="width:100%">
+                                        <div class="card-body">
+                                            <div class="card-img" style="background-image:url('/uploads/divisions/@Html.DisplayFor(modelItem => item.Photo)');">
+                                           </div>
+                                            <div class="row">
+                                                <div class="col-md-12 text-center py-2">
+                                                    <a href="/division_detail/@Html.DisplayFor(modelItem => item.Id)">@Html.DisplayFor(modelItem => item.Title)</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                        </div> 
+                       
+                        }
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>

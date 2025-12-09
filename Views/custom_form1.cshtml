@@ -1,0 +1,484 @@
+﻿@using Microsoft.EntityFrameworkCore
+@using System.Globalization;
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }
+   
+}
+@{
+    Layout="_Layout";
+    ViewData["Title"] = "Online Form";
+}
+<style>
+    .form-control{
+        border-top: unset;
+        border-left: unset;
+        border-right: unset;
+        border-radius: 0px;
+    }
+
+    .input-group-text {
+        border: unset;
+    }
+</style>
+<div class="container-fluid px-0">
+        <main class="mt-10" role="main">
+            <section>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 mt-4">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb pl-0 bg-white">
+                                    <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                                     <li class="breadcrumb-item"><a asp-area="" asp-controller="onlineform" asp-action="Index">Online Forms</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">YOUTH DEVELOPMENT PROGRAMME</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+   <div class="container-fluid px-0">
+        <main role="main">
+            <section class="pb-10 mt-3">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3>
+                               YOUTH DEVELOPMENT PROGRAMME
+                            </h3>
+                        <p class="mb-0 text-center">Ministry of Youth, Sports and Community Empowerment Project "Transforming Communities Through the Arts" national Comunity Cultural Training Programme 2023"</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                        <img src="/uploads/forms/17065821221706205956Division of Youth Affairs.jpg" class="img-fluid" alt="">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h3 class="text-center">REGISTRATION FORM</h3>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-md-12">
+                            <form method="post" id="online_form" asp-action="saveFormData" asp-controller="onlineform" enctype="multipart/form-data">
+                                <div class="card border-0 bg-light">
+                                    <div class="card-body">
+
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="" class="d-flex"><strong>1. &nbsp;</strong> Name:</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="" class="d-flex"><strong>2. &nbsp;</strong> Address:</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row align-items-center">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for=""><strong>3. &nbsp;</strong> Telephone Number:</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="">Home:</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="">Cell:</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="">Work:</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="" class="d-flex mb-0"><strong>4. &nbsp;</strong> Sex:</label>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="sex" value="Female" id="flexRadioDefault1">
+                                                        <label class="form-check-label" for="flexRadioDefault1">
+                                                            Female
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="sex" value="Male" id="flexRadioDefault2" checked>
+                                                        <label class="form-check-label" for="flexRadioDefault2">
+                                                            Male
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="" class="d-flex"><strong>5. &nbsp;</strong> Age:</label>
+                                                    <div class="input-group mb-3">
+                                                        <input type="number" class="form-control">
+                                                        <span class="input-group-text" id="basic-addon2">Years</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group mb-0 d-flex align-items-center">
+                                                    <label for="" class="d-flex mb-0"><strong>6. &nbsp;</strong> Do you belong to any clubs/groups/organistations?</label>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="belong_to" value="Yes" id="belong_to1">
+                                                        <label class="form-check-label" for="belong_to1">
+                                                            Yes
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="belong_to" value="No" id="belong_to2" checked>
+                                                        <label class="form-check-label" for="belong_to2">
+                                                            No
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 mb-3">
+                                                <strong class="ml-3">if yes, go to questions 7, if no, got to question 8&nbsp;</strong>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label for=""><strong>7. &nbsp;</strong>Please list the names of the clubs, groups or orgainsations in which you belong.</label>
+                                                    <textarea name="" id="" cols="30" rows="5" class="form-control"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="" class="d-flex mb-0"><strong>8. &nbsp;</strong> What are you doing now?</label>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="what_doing" value="Studying" id="what_doing1" checked>
+                                                        <label class="form-check-label" for="what_doing1">
+                                                            Studying
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="what_doing" value="Working" id="what_doing2">
+                                                        <label class="form-check-label" for="what_doing2">
+                                                            Working
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="what_doing" value="Unemployed" id="what_doing3">
+                                                        <label class="form-check-label" for="what_doing3">
+                                                            Unemployed
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="what_doing" value="Other" id="what_doing4">
+                                                        <label class="form-check-label" for="what_doing4">
+                                                            Other(Please specify)
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="" class="d-flex" style="min-width: 365px;"><strong>9. &nbsp;</strong> if studying, please state which institution.</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label for=""><strong>10. &nbsp;</strong> Which of the following disciplines are you most interested in? (select one form each programme).</label>
+                                                    <div class="d-flex ml-5">
+                                                        <div class="form-check mb-0">
+                                                            <input class="form-check-input" type="radio" name="which_following" value="Performing Arts" id="which_following1">
+                                                            <label class="form-check-label" for="which_following1">
+                                                                Performing Arts
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check mb-0 ml-5">
+                                                            <input class="form-check-input" type="radio" name="which_following" value="Dance" id="which_following2">
+                                                            <label class="form-check-label" for="which_following2">
+                                                                Dance
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check mb-0 ml-5">
+                                                            <input class="form-check-input" type="radio" name="which_following" value="Drame" id="which_following3">
+                                                            <label class="form-check-label" for="which_following3">
+                                                                Drame
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check mb-0 ml-5">
+                                                            <input class="form-check-input" type="radio" name="which_following" value="Voice Training" id="which_following4">
+                                                            <label class="form-check-label" for="which_following4">
+                                                                Voice Training
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group mb-0 d-flex align-items-center">
+                                                    <label for="" class="d-flex mb-0"><strong>11. &nbsp;</strong> Do you have any experience in the discipline/s you have selected?</label>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="experience_discipline" value="Yes" id="experience_discipline1">
+                                                        <label class="form-check-label" for="experience_discipline1">
+                                                            Yes
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="experience_discipline" value="No" id="experience_discipline2" checked>
+                                                        <label class="form-check-label" for="experience_discipline2">
+                                                            No
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 mb-3">
+                                                <strong class="ml-3">if yes, answer questions 12 and 13,  if no, skip questions 12 and 13&nbsp;</strong>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="" class="d-flex mb-0"><strong>12. &nbsp;</strong> Indicate your level of experience:</label>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="indicate_level" value="Home" id="indicate_level1" checked>
+                                                        <label class="form-check-label" for="indicate_level1">
+                                                            Home
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="indicate_level" value="School" id="indicate_level2">
+                                                        <label class="form-check-label" for="indicate_level2">
+                                                            School
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="indicate_level" value="Organisation" id="indicate_level3">
+                                                        <label class="form-check-label" for="indicate_level3">
+                                                            Organisation
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="indicate_level" value="Other" id="indicate_level4">
+                                                        <label class="form-check-label" for="indicate_level4">
+                                                            Other(specify)
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="" class="d-flex" style="min-width: 330px;"><strong>13. &nbsp;</strong> How much experience do you have?</label>
+                                                    <div class="input-group mb-3">
+                                                        <input type="number" class="form-control">
+                                                        <span class="input-group-text" id="basic-addon2">Years</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <h5 style="text-decoration: underline;">MEDICAL INFORMATION</h5>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label for=""><strong>14. &nbsp;</strong> Are you suffering from any of the following medical conditions?</label>
+                                                    <div class="d-flex ml-5">
+                                                        <div class="form-check mb-0">
+                                                            <input class="form-check-input" type="radio" name="medical_conditions" value="Asthma" id="medical_conditions1" checked>
+                                                            <label class="form-check-label" for="medical_conditions1">
+                                                                Asthma
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check mb-0 ml-5">
+                                                            <input class="form-check-input" type="radio" name="medical_conditions" value="Diabetes" id="medical_conditions2">
+                                                            <label class="form-check-label" for="medical_conditions2">
+                                                                Diabetes
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check mb-0 ml-5">
+                                                            <input class="form-check-input" type="radio" name="medical_conditions" value="Hypertension" id="medical_conditions3">
+                                                            <label class="form-check-label" for="medical_conditions3">
+                                                                Hypertension
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check mb-0 ml-5">
+                                                            <input class="form-check-input" type="radio" name="medical_conditions" value="Epilepsy" id="medical_conditions4">
+                                                            <label class="form-check-label" for="medical_conditions4">
+                                                                Epilepsy
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check mb-0 ml-5">
+                                                            <input class="form-check-input" type="radio" name="medical_conditions" value="Other" id="medical_conditions4">
+                                                            <label class="form-check-label" for="medical_conditions4">
+                                                                Other (specify)
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="" class="d-flex mb-0"><strong>15. &nbsp;</strong> Are you taking any medications?</label>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="any_medications" value="Yes" id="any_medications1">
+                                                        <label class="form-check-label" for="any_medications1">
+                                                            Yes
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-5 mb-0">
+                                                        <input class="form-check-input" type="radio" name="any_medications" value="No" id="any_medications2" checked>
+                                                        <label class="form-check-label" for="any_medications2">
+                                                            No
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <h5 style="text-decoration: underline;">MISCELLANEOUS</h5>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label for=""><strong>16.&nbsp;</strong> How did you find out the Training Programme?</label>
+                                                    <textarea name="" id="" cols="30" rows="5" class="form-control"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <h5 style="text-decoration: underline;">EMERGENCY CONTACT INFORMATION</h5>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="" class="d-flex">Name:</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="" class="d-flex">Address:</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row align-items-center">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="">Telephone Number:</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="">Home:</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="">Cell:</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group d-flex align-items-center">
+                                                    <label for="">Work:</label>
+                                                    <input type="text" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 mb-2" style="border: 1px dotted #c9dae1;">
+                                            <div class="row align-items-center">
+                                                <div class="col-md-8">
+                                                    <input type="text" class="form-control">
+                                                    <p class="mb-0">Signature of Applicant(if over 16 years old):</p>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <input type="date" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 mb-2" style="border: 1px dotted #c9dae1;">
+                                            <div class="row align-items-center">
+                                                <div class="col-md-8">
+                                                    <input type="text" class="form-control">
+                                                    <p class="mb-0">Signature of Parent/Guaridan(if Applicant is under 17 years old):</p>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <input type="date" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="p-4" style="border: 1px dotted #c9dae1;">
+                                            <div class="row align-items-center">
+                                                <div class="col-md-8">
+                                                    <input type="text" class="form-control">
+                                                    <p class="mb-0">Signature of Youth Commissioner</p>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <input type="date" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    @section scripts {
+    <script type="text/javascript">
+     
+    </script>
+}

@@ -1,0 +1,181 @@
+﻿@model MYSC.Models.OnlineForm
+@{
+    Layout="_AdminLayout";
+    ViewData["Title"] = "Edit Online Form";
+}
+ <div class="page-content">
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-flex align-items-center justify-content-between">
+                    <h4 class="mb-0">Edit Online Form</h4>
+
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="/admin/dashboard"><i class="fa fa-home me-1"></i>Langauges</a></li>
+                            <li class="breadcrumb-item"><a asp-action="index" asp-controller="forms">Online Forms</a></li>
+                            <li class="breadcrumb-item active">Edit Online Form</li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->         
+        <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                       <div class="card-header bg-primary">
+                            <h4 class="card-title text-white mb-0"><i class="fa fa-edit me-1"></i>Edit Online Form</h4>
+                        </div>
+                        <div class="card-body">
+                            @if(TempData["message"] != null){ 
+                                 <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="uil uil-check me-2"></i>
+                                    @TempData["message"]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                    </button>
+                                </div>
+                            }
+                            <form id="create_form"  method="post" asp-action="update" asp-controller="forms" enctype="multipart/form-data">  
+                                <input type="hidden" name="Id" value="@Model.Id">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                         <div class="mb-3 ">
+                                            <label for="example-text-input" class="col-form-label">Title<span class="text-danger">*</span></label>
+                                             <input class="form-control" id="title" name="Title" value="@Model.Title" type="text" placeholder="please input title" required>
+                                        </div>
+                                        <div class="mb-3 ">
+                                            <label for="example-text-input" class="col-form-label">Text<span class="text-danger">*</span></label> 
+                                            <textarea class="form-control" id="text" value="@Model.Text"  placeholder="please input content" cols="30" rows="5" name="Text" required >@Model.Text</textarea>
+                                        </div>
+                                        <div class="mb-3 ">
+                                            <label for="example-text-input" class="col-form-label">Status<span class="text-danger">*</span></label>
+                                            <div>
+                                            @if (Model.Status ==1)
+                                            {
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="Status" id="inlineRadio1" value="1" checked>
+                                                    <label class="form-check-label" for="inlineRadio1">Active</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="Status" id="inlineRadio2" value="0">
+                                                    <label class="form-check-label" for="inlineRadio2">Disable</label>
+                                                </div>
+                                                
+
+                                            }
+                                            else
+                                            {
+                                               <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="Status" id="inlineRadio1" value="1" >
+                                                    <label class="form-check-label" for="inlineRadio1">Active</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="Status" id="inlineRadio2" value="0" checked>
+                                                    <label class="form-check-label" for="inlineRadio2">Disable</label>
+                                                </div>
+                                            
+                                            }
+                                            </div> 
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                         <div class="mb-3 image_div">
+                                            <div style="width:300px" >
+                                                <label for="formFile" class="form-label">Please Upload image <span class="text-danger">*</span></label>
+                                                <input class="form-control imageuploadinput" name="Photo" type="file" id="formFile">   
+                                            </div>
+                                            <div id="preview-image" class="imageupload-preview">
+                                            @if (Model.Photo != null)
+                                            {
+                                                <img src="~/uploads/forms/@Model.Photo" />
+                                            }
+                                            else
+                                            {
+                                                 <div class="vertical-center">New Image</div>
+                                            }
+                                   
+                                            </div>                                  
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="mb-1">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                             <button type="submit" class="btn btn-primary waves-effect waves-light"><i class="fa fa-save me-1"></i>Save</button>
+                                        </div>
+                                        <div class="col-md-6 text-end">
+                                           <a asp-action="index" asp-controller="forms" class="btn btn-danger waves-effect waves-light"><i class="fa fa-chevron-left me-1"></i>Back</a>
+                                        </div>
+                                    </div>
+                                </div> 
+                            </form>
+                            <div class="row mb-2 mt-5">
+                                    <div class="col-md-6">
+                                    <div class="mb-1">
+                                        <h5 class="mt-3"> <i class="fa fa-list me-1"></i>Online Form Sections</h5>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-end">
+                                    <div class="mb-1">
+                                        <a  class="btn btn-primary waves-effect waves-light" href="/admin/forms/@Model.Id/section/create"><i class="mdi mdi-plus me-2"></i> Add Section</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <table id="social_table" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                    <thead class="bg-primary text-white">
+                                        <tr>
+                                            <th>Title</th>
+                                            <th>Text</th>
+                                            <th class="text-center" style="width:70px">Action</th>                                   
+                                        </tr>
+                                    </thead>       
+                            
+                                    <tbody>
+                                        @foreach (var item in Model.Sections)
+                                        {
+                                        <tr>                                    
+                                            <td>
+                                               @Html.DisplayFor(modelItem => item.Title) 
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Text)
+                                            </td>                                    
+                                            <td class="text-center">
+                                                <div class="btn-group">
+                                                    <a href="/admin/forms/section/edit/@Html.DisplayFor(modelItem => item.Id)" class="btn btn-primary btn-sm"><i class="uil uil-pen font-size-18"></i></a>
+                                                    <a href="javascript:void(0);" class="btn btn-danger btn-sm" onclick="deleteFormSection('@item.Id')"><i class="uil uil-trash-alt font-size-18"></i></a>
+                                                </div>                                        
+                                            </td> 
+                                        </tr>                                   
+                                        }
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div> <!-- end col -->
+            </div>
+        <!-- end row -->
+    </div> <!-- container-fluid -->
+</div>
+
+@section scripts {
+<script type="text/javascript">     
+   $(".imageuploadinput").on("change", function(e) {
+        const files = e.target.files[0];
+        var targetElement = this;
+        if (files) {
+            const fileReader = new FileReader();
+            fileReader.readAsDataURL(files);
+            fileReader.addEventListener("load", function() {
+                $(targetElement).closest(".image_div").find(".imageupload-preview").html(`<img src="${this.result}" />`);
+            });
+        }
+    });
+</script>
+}

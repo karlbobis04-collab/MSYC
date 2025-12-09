@@ -1,0 +1,259 @@
+wwwroot\admin\css\app.min.css
+wwwroot\admin\css\bootstrap.min.css
+wwwroot\admin\css\icons.min.css
+wwwroot\admin\css\imageuploadify.min.css
+wwwroot\admin\fonts\dripicons-v2.eot
+wwwroot\admin\fonts\dripicons-v2.svg
+wwwroot\admin\fonts\dripicons-v2.ttf
+wwwroot\admin\fonts\dripicons-v2.woff
+wwwroot\admin\fonts\dripicons-v2d41d.eot
+wwwroot\admin\fonts\fa-brands-400.eot
+wwwroot\admin\fonts\fa-brands-400.html
+wwwroot\admin\fonts\fa-brands-400.svg
+wwwroot\admin\fonts\fa-brands-400.ttf
+wwwroot\admin\fonts\fa-brands-400.woff
+wwwroot\admin\fonts\fa-brands-400d41d.eot
+wwwroot\admin\fonts\fa-regular-400.eot
+wwwroot\admin\fonts\fa-regular-400.html
+wwwroot\admin\fonts\fa-regular-400.svg
+wwwroot\admin\fonts\fa-regular-400.ttf
+wwwroot\admin\fonts\fa-regular-400.woff
+wwwroot\admin\fonts\fa-regular-400d41d.eot
+wwwroot\admin\fonts\fa-solid-900.eot
+wwwroot\admin\fonts\fa-solid-900.html
+wwwroot\admin\fonts\fa-solid-900.svg
+wwwroot\admin\fonts\fa-solid-900.ttf
+wwwroot\admin\fonts\fa-solid-900.woff
+wwwroot\admin\fonts\fa-solid-900d41d.eot
+wwwroot\admin\fonts\materialdesignicons-webfont.woff2
+wwwroot\admin\js\app.js
+wwwroot\admin\js\imageuploadify.min.js
+wwwroot\admin\libs\bootstrap\js\bootstrap.bundle.min.js
+wwwroot\admin\libs\datatables.net-bs4\css\dataTables.bootstrap4.min.css
+wwwroot\admin\libs\datatables.net-bs4\js\dataTables.bootstrap4.min.js
+wwwroot\admin\libs\datatables.net-buttons-bs4\css\buttons.bootstrap4.min.css
+wwwroot\admin\libs\datatables.net-buttons-bs4\js\buttons.bootstrap4.min.js
+wwwroot\admin\libs\datatables.net-buttons\js\buttons.colVis.min.js
+wwwroot\admin\libs\datatables.net-buttons\js\buttons.html5.min.js
+wwwroot\admin\libs\datatables.net-buttons\js\buttons.print.min.js
+wwwroot\admin\libs\datatables.net-buttons\js\dataTables.buttons.min.js
+wwwroot\admin\libs\datatables.net-responsive-bs4\css\responsive.bootstrap4.min.css
+wwwroot\admin\libs\datatables.net-responsive-bs4\js\responsive.bootstrap4.min.js
+wwwroot\admin\libs\datatables.net-responsive\js\dataTables.responsive.min.js
+wwwroot\admin\libs\datatables.net\js\jquery.dataTables.min.js
+wwwroot\admin\libs\jquery\jquery.min.js
+wwwroot\admin\libs\metismenu\metisMenu.min.js
+wwwroot\admin\libs\node-waves\waves.min.js
+wwwroot\admin\libs\simplebar\simplebar.min.js
+wwwroot\admin\libs\sweetalert2\sweetalert2.min.css
+wwwroot\admin\libs\sweetalert2\sweetalert2.min.js
+wwwroot\admin\libs\waypoints\lib\jquery.waypoints.min.js
+wwwroot\css\aos.css
+wwwroot\css\owl.carousel.css
+wwwroot\css\owl.theme.default.css
+wwwroot\css\site.css
+wwwroot\fonts\Inter-VariableFont_slnt,wght.ttf
+wwwroot\fonts\static\Inter-Black.ttf
+wwwroot\fonts\static\Inter-Bold.ttf
+wwwroot\fonts\static\Inter-ExtraBold.ttf
+wwwroot\fonts\static\Inter-ExtraLight.ttf
+wwwroot\fonts\static\Inter-Light.ttf
+wwwroot\fonts\static\Inter-Medium.ttf
+wwwroot\fonts\static\Inter-Regular.ttf
+wwwroot\fonts\static\Inter-SemiBold.ttf
+wwwroot\fonts\static\Inter-Thin.ttf
+wwwroot\icon\facebook.png
+wwwroot\icon\intgram.png
+wwwroot\icon\linkedin.png
+wwwroot\icon\twitter.png
+wwwroot\icon\youtube.png
+wwwroot\img\1676802510logo.png
+wwwroot\img\1678419547home1.png
+wwwroot\img\1678420145home2.png
+wwwroot\img\1678441913logo.png
+wwwroot\img\1679485614Group 6813.png
+wwwroot\img\1679485614image 8.png
+wwwroot\img\1679485698Group 6813.png
+wwwroot\img\1679485698image 8.png
+wwwroot\img\1679485911Group 6813.png
+wwwroot\img\1679485911image 8.png
+wwwroot\img\1679486021Group 6813.png
+wwwroot\img\1679486186Group 6813.png
+wwwroot\img\1679486186image 8.png
+wwwroot\img\1679486493Group 6813.png
+wwwroot\img\1679486493image 8.png
+wwwroot\img\1679486506images (1).jfif
+wwwroot\img\1679486511Group 6813.png
+wwwroot\img\1679489305Group 6814.png
+wwwroot\img\1679489305image 14.png
+wwwroot\img\16795017071.png
+wwwroot\img\16795017302.png
+wwwroot\img\16795017423.png
+wwwroot\img\16795018843.png
+wwwroot\img\1679624060download.jfif
+wwwroot\img\1679624069download (1).jfif
+wwwroot\img\16796721381679620313IMG_4419-1675098373966.jpg
+wwwroot\img\16796721941679666045DSC_0316-1667912072155.jpeg
+wwwroot\img\16796721941679666045MAT00548-1677526391299.jpg
+wwwroot\img\17159677691678419547home1.png
+wwwroot\img\avatar.jpg
+wwwroot\img\banner.png
+wwwroot\img\bg.png
+wwwroot\img\bg2.png
+wwwroot\img\calendar\1.png
+wwwroot\img\calendar\10.png
+wwwroot\img\calendar\11.png
+wwwroot\img\calendar\12.png
+wwwroot\img\calendar\2.png
+wwwroot\img\calendar\3.png
+wwwroot\img\calendar\4.png
+wwwroot\img\calendar\5.png
+wwwroot\img\calendar\6.png
+wwwroot\img\calendar\7.png
+wwwroot\img\calendar\8.png
+wwwroot\img\calendar\9.png
+wwwroot\img\favicon.ico
+wwwroot\img\footer_logo.png
+wwwroot\img\home1.png
+wwwroot\img\home2.png
+wwwroot\img\home3.png
+wwwroot\img\logo.png
+wwwroot\img\logo_sm.png
+wwwroot\img\philosophy.png
+wwwroot\img\slider_bg.png
+wwwroot\img\Vector.png
+wwwroot\js\admin.js
+wwwroot\js\aos.js
+wwwroot\js\owl.carousel.js
+wwwroot\js\owl.carousel.min.js
+wwwroot\js\script.js
+wwwroot\js\site.js
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+wwwroot\lib\bootstrap\LICENSE
+wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.js
+wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.min.js
+wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+wwwroot\lib\jquery-validation\dist\additional-methods.js
+wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+wwwroot\lib\jquery-validation\LICENSE.md
+wwwroot\lib\jquery\dist\jquery.js
+wwwroot\lib\jquery\dist\jquery.min.js
+wwwroot\lib\jquery\dist\jquery.min.map
+wwwroot\lib\jquery\LICENSE.txt
+wwwroot\uploads\Admissions Module.pdf
+wwwroot\uploads\divisions\16764221021.png
+wwwroot\uploads\divisions\16768157161.png
+wwwroot\uploads\divisions\16768157562.png
+wwwroot\uploads\divisions\16768157922.png
+wwwroot\uploads\divisions\16768158212.png
+wwwroot\uploads\divisions\1678442388division1.png
+wwwroot\uploads\divisions\16794952291.jpg
+wwwroot\uploads\divisions\16794959712.jpg
+wwwroot\uploads\divisions\16794965081.jpg
+wwwroot\uploads\divisions\16794965603.jpg
+wwwroot\uploads\divisions\16796735241.jpg
+wwwroot\uploads\divisions\16796735422.jpeg
+wwwroot\uploads\divisions\16796735593.jpg
+wwwroot\uploads\divisions\16796735764.jpg
+wwwroot\uploads\events\1676387542slider2.png
+wwwroot\uploads\events\1676387579slider2.png
+wwwroot\uploads\events\1676387628slider2.png
+wwwroot\uploads\events\1676387911slider2.png
+wwwroot\uploads\events\1676387928slider2.png
+wwwroot\uploads\events\1676387931slider2.png
+wwwroot\uploads\events\1676388403slider2.png
+wwwroot\uploads\events\1676388546slider2.png
+wwwroot\uploads\events\1676388563slider2.png
+wwwroot\uploads\events\1676388583slider2.png
+wwwroot\uploads\events\16786702061676388583slider2.png
+wwwroot\uploads\events\16786702371676388583slider2.png
+wwwroot\uploads\forms\16764241871 (1).png
+wwwroot\uploads\forms\16764242592.png
+wwwroot\uploads\forms\16764242703.png
+wwwroot\uploads\forms\16764242814.png
+wwwroot\uploads\forms\16764242915.png
+wwwroot\uploads\forms\16764243016.png
+wwwroot\uploads\forms\17065821221706205956Division of Youth Affairs.jpg
+wwwroot\uploads\forms_data\1\1694192032Proposal Add_Editl.pdf
+wwwroot\uploads\forms_data\1\1694192032Proposal Sample.pdf
+wwwroot\uploads\forms_data\1\1694195801changes Aug 8th 2023 with notes.docx
+wwwroot\uploads\forms_data\1\1694195801Proposal Sample.pdf
+wwwroot\uploads\forms_data\1\1694198876Hardware.pdf
+wwwroot\uploads\forms_data\1\1694198876Proposal Add_Editl.pdf
+wwwroot\uploads\forms_data\6\1694198930Proposal Sample.pdf
+wwwroot\uploads\gallery\16768094521.png
+wwwroot\uploads\gallery\16768103701.png
+wwwroot\uploads\gallery\16768103973.png
+wwwroot\uploads\gallery\16768141211.png
+wwwroot\uploads\gallery\16768143112.png
+wwwroot\uploads\gallery\16768143992.png
+wwwroot\uploads\gallery\16768144283.png
+wwwroot\uploads\gallery\16768144624.png
+wwwroot\uploads\gallery\16768144735.png
+wwwroot\uploads\gallery\16768144836.png
+wwwroot\uploads\gallery\16768145371.png
+wwwroot\uploads\gallery\16768145452.png
+wwwroot\uploads\gallery\16768145554.png
+wwwroot\uploads\gallery\16768145645.png
+wwwroot\uploads\gallery\16768145846.png
+wwwroot\uploads\gallery\167867376116768143112.png
+wwwroot\uploads\gallery\167867378816768144283.png
+wwwroot\uploads\gallery\16786985921676388583slider2.png
+wwwroot\uploads\gallery\167869859216768143112.png
+wwwroot\uploads\gallery\167869859216768144283.png
+wwwroot\uploads\gallery\167869884116768144283.png
+wwwroot\uploads\gallery\16786988421676388583slider2.png
+wwwroot\uploads\gallery\167869884216768143112.png
+wwwroot\uploads\gallery\167869884216768144283.png
+wwwroot\uploads\gallery\1678699806download (1).jfif
+wwwroot\uploads\gallery\1678699806images (1).jfif
+wwwroot\uploads\gallery\1678699806images.jfif
+wwwroot\uploads\gallery\1704808267aa.jpeg
+wwwroot\uploads\gallery\1704808277images (1).jpeg
+wwwroot\uploads\history\1676391782empower.png
+wwwroot\uploads\news\1676384911slider3.png
+wwwroot\uploads\news\1676384924image 11.png
+wwwroot\uploads\news\1676384947slider3.png
+wwwroot\uploads\news\1676384995slider3.png
+wwwroot\uploads\news\1676385004slider3.png
+wwwroot\uploads\news\1678785888download (1).jfif
+wwwroot\uploads\philosophy\1676393821philosophy.png
+wwwroot\uploads\philosophy\1676393905philosophy.png
+wwwroot\uploads\philosophy\1676393928philosophy.png
+wwwroot\uploads\slider\1676628195slider1.png
+wwwroot\uploads\slider\1676628262slider1.png
+wwwroot\uploads\slider\1676628269slider1.png
+wwwroot\uploads\slider\16784420481.jpg
+wwwroot\uploads\slider\16784420582.jpg
+wwwroot\uploads\slider\16784420703.jpg
+wwwroot\uploads\tables_and_columns_needed.docx
+wwwroot\uploads\teams\1676395964man1.png
+wwwroot\uploads\teams\1676396056women1.png
+wwwroot\uploads\teams\1676396107man3.png
+wwwroot\uploads\teams\1676396142women2.png
+wwwroot\uploads\teams\1676396180man2.png
+wwwroot\uploads\teams\1678439827photo.jpg
+wwwroot\uploads\visions\1676389614mission.png
+wwwroot\uploads\visions\1676389730mission.png
+wwwroot\uploads\visions\1676389828vision.png

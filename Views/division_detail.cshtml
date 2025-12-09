@@ -1,0 +1,262 @@
+﻿@model MYSC.Models.Division
+@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }   
+    public async Task<String> GetInfo(string Info)
+    {
+        var configs = await _context.Webconfig.ToListAsync();
+        var validtext = configs.Where(x => x.Item == Info).FirstOrDefault();
+        string returndata = "";
+        if (validtext != null)
+        {
+            returndata = validtext.Content;
+        }
+        return returndata;
+    }
+}
+@{
+    Layout="_Layout";
+    ViewData["Title"] = @Html.DisplayFor(modelItem => Model.Title);
+}
+<title>MYSC Analytics</title>
+<meta name="description" content="">
+<link rel="canonical" href="@await GetInfo("Domain")/about">
+<script src="https://www.google.com/recaptcha/api.js?render=@await GetInfo("SiteKey")"></script>
+<div class="container-fluid px-0">
+        <main class="mt-10" role="main">
+            <section>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 mt-4">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb pl-0 bg-white">
+                                    <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                                     <li class="breadcrumb-item"><a asp-area="" asp-controller="division" asp-action="Index">Our Sections</a></li>
+                                     <li class="breadcrumb-item active" aria-current="page">@Html.DisplayFor(modelItem => Model.Title)</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+   <div class="container-fluid px-0">
+        <main role="main">
+            <section class="pb-10 mt-3">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-md-6 mt-5 "  data-aos="fade-right">
+                            <div class="text-center mx-5">
+                                <img src="~/uploads/divisions/@Html.DisplayFor(modelItem => Model.Photo)" alt="" class="img-fluid" style="width:100%">
+                            </div>
+                        </div>
+                        <div class="col-md-6 mt-5">
+                            <h1  data-aos="fade-left">
+                                 @Html.DisplayFor(modelItem => Model.Title)
+                            </h1>
+                            <div  data-aos="fade-left">
+                                <p class="mt-3 text-detail">
+                                     @Html.Raw(Model.Text)
+                                 </p>
+                            </div>                           
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div class="container">
+            <div class="row">
+                <div class="offset-md-2 col-md-8">
+                    <div class="owl-carousel one-carousel owl-theme  mb-4" data-aos="fade-left">
+                        @foreach (var item in Model.sliders)
+                    {
+                        @if (!String.IsNullOrEmpty(@item.HyperLink)) {
+                            <a href="@Html.DisplayFor(modelItem => item.HyperLink)" target="_blank">
+                                <div class="item" >
+                                    <div style="background-image:url('/uploads/divisions/@Html.DisplayFor(modelItem => item.Photo)');    background-position: center;
+                                            height: 450px;
+                                            border-radius: 15px;background-repeat: no-repeat;background-size: cover;">
+                                    </div>
+                                    <div class="row">                                    
+                                        <div class="col-md-12 text-center">
+                                             <p class="mb-0 mt-2">@Html.DisplayFor(modelItem => item.Title)</p>
+                                        </div>
+                                    </div>
+                                </div> 
+                            </a>
+                                   
+                        } else
+                        {
+                            <div class="item" >
+                                <div style="background-image:url('/uploads/divisions/@Html.DisplayFor(modelItem => item.Photo)'); background-position: center;
+                                        height: 450px;
+                                        border-radius: 15px;background-repeat: no-repeat;background-size: cover;">
+                                </div>
+                                <div class="row">                                    
+                                    <div class="col-md-12 text-center">
+                                         <p class="mb-0 mt-2">@Html.DisplayFor(modelItem => item.Title)</p>
+                                    </div>
+                                </div>
+                            </div> 
+                        }
+
+                                 
+                    }
+                </div>
+            </div>  
+        </div> 
+    </div>
+    <div class="container-fluid">
+        <section class="py-5">
+            <div class="container">
+                
+                <div class="card bg-media">
+                    <div class="card-body p-3">
+                        <div class="row align-items-center" >
+                            <div class="col-md-7">
+                                <h4 class="mb-0 text-white">Follow Us on Social Media</h4>
+                            </div>
+                            <div class="col-md-5 text-right">
+                            @if (!String.IsNullOrEmpty(@Model.FacebookUrl))
+                            {
+                            <a href="@Html.DisplayFor(modelItem => Model.FacebookUrl)" target="_blank" class="text-white mx-2" style="font-size: 25px;"><i class="fa fa-facebook-square"></i></a>
+                            }
+                            @if (!String.IsNullOrEmpty(@Model.LinkedinUrl))
+                            {
+                                <a href="@Html.DisplayFor(modelItem => Model.LinkedinUrl)" target="_blank" class="text-white mx-2" style="font-size: 25px;"><i class="fa fa-linkedin-square"></i></a>
+                            }
+                            @if (!String.IsNullOrEmpty(@Model.TwitterUrl))
+                            {
+                            <a href="@Html.DisplayFor(modelItem => Model.TwitterUrl)" target="_blank" class="text-white mx-2" style="font-size: 25px;"><i class="fa fa-twitter"></i></a>
+                            }
+                            @if (!String.IsNullOrEmpty(@Model.YoutubeURL))
+                            {
+                            <a href="@Html.DisplayFor(modelItem => Model.YoutubeURL)" target="_blank" class="text-white mx-2" style="font-size: 25px;"><i class="fa fa-youtube"></i></a>
+                            }
+                            @if (!String.IsNullOrEmpty(@Model.InstagramUrl))
+                            {
+                            <a href="@Html.DisplayFor(modelItem => Model.InstagramUrl)" target="_blank" class="text-white mx-2" style="font-size: 25px;"><i class="fa fa-instagram"></i></a>
+                            }
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    
+            </div>
+        </section>
+    </div>
+    <div class="container-fluid">
+        <section class="py-10">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h1 class="text-center" data-aos="fade-down">
+                            Contact Us
+                        </h1>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <p class="text-center mb-0 text-detail" data-aos="fade-up"> Do you have questions, suggestions or feedback? We’d love to hear from you. The Ministry of Youth, Sports and </br> Community Empowerment exists for the betterment of Barbados, and we can only do that with your help.
+                        </p>
+                    </div>
+                </div>
+                <form  asp-controller="contact" asp-action="SendMessage"  id="sendmessage_form" method="post">
+                <div class="row mt-5">
+                     <div class="col-md-7 mt-2" data-aos="fade-right">
+                            <input type="hidden" name="ToEmail" value="@Html.DisplayFor(modelItem => Model.Email)">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <input type="text" name="name" placeholder="Full Name" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group"> 
+                                        <input type="text" name="phone" placeholder="Phone Number" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group"> 
+                                        <input type="email" name="email" placeholder="Email" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <input type="text" name="subject" placeholder="Subject" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <textarea name="message" id="message"  cols="30" maxlength="2000" rows="5" required placeholder="Details" class="form-control"></textarea>
+                                        <small> 2,000 characters limit</small>
+                                    </div>
+                                </div>
+                            </div>                            
+                        </div>
+                    <div class="col-md-5 mt-2" data-aos="fade-left">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card border-0" style="background: rgba(0, 38, 127, 0.05)">
+                                    <div class="card-body py-2">
+                                        <h4 class="text-primary">Office Address</h4>
+                                        <table>
+                                            <tr>
+                                                <td>Street</td>
+                                                <td class="text-detail"> : @Html.DisplayFor(modelItem => Model.Street)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>City</td>
+                                                <td class="text-detail"> : @Html.DisplayFor(modelItem => Model.City)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Country</td>
+                                                <td class="text-detail"> : @Html.DisplayFor(modelItem => Model.Country)</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card mt-2 border-0" style="background: rgba(255, 199, 38, 0.05)">
+                                    <div class="card-body py-2">
+                                        <h4 class="text-warning">Contact Details</h4>
+                                        <table>
+                                            <tr>
+                                                <td>Tell</td>
+                                                <td class="text-detail"> : @Html.DisplayFor(modelItem => Model.Tell)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Email</td>
+                                                <td class="text-detail"> : @Html.DisplayFor(modelItem => Model.Email)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Fax</td>
+                                                <td class="text-detail"> : @Html.DisplayFor(modelItem => Model.Fax)</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-2">
+                                <input type="hidden" name="recaptcha_token" id="recaptcha_token">
+                                <button type="submit" class="btn btn-primary px-4">Submit Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </form>
+            </div>
+        </section>
+    </div>
+<input type="hidden" name="site_key" id="site_key" value="@await GetInfo("SiteKey")">

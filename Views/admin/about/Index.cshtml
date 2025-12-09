@@ -1,0 +1,119 @@
+﻿@model MYSC.Models.AboutModel
+@{
+    Layout="_AdminLayout";
+    ViewData["Title"] = "About Us";
+}
+  
+ <div class="page-content">
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-flex align-items-center justify-content-between">
+                    <h4 class="mb-0">About Us</h4>
+
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="/admin/dashboard"><i class="fa fa-home me-1"></i>Langauges</a></li>
+                            <li class="breadcrumb-item active">About Us</li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->         
+        <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                       <div class="card-header bg-primary">
+                            <h4 class="card-title text-white mb-0"><i class="fa fa-envelope me-1"></i>About Us</h4>
+                        </div>
+                        <div class="card-body">
+                            @if(TempData["message"] != null){ 
+                                 <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="uil uil-check me-2"></i>
+                                    @TempData["message"]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                    </button>
+                                </div>
+                            }
+                            <form asp-action="AboutUpdate" asp-controller="setting" method="post" enctype="multipart/form-data">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3 image_div">
+                                            <div style="width:300px" >
+                                                <label for="formsmallFile" class="form-label">Please First Image <span class="text-danger">*</span></label>
+                                                <input class="form-control imageuploadinput" name="AboutSmallLogo" type="file" id="formsmallFile">   
+                                            </div>
+                                            <div id="preview-image" class="imageupload-preview">
+                                                @if (!String.IsNullOrEmpty(Model.AboutSmallLogo))
+                                                {
+                                                    <img src="~/img/@Model.AboutSmallLogo" />
+                                                }
+                                                else
+                                                {
+                                                     <div class="vertical-center">Frist Image</div>
+                                                }
+                                   
+                                            </div>                                  
+                                        </div>
+                                    </div> 
+                                    <div class="col-md-6">
+                                        <div class="mb-3 image_div">
+                                            <div style="width:300px" >
+                                                <label for="formFile" class="form-label">Please Second Image <span class="text-danger">*</span></label>
+                                                <input class="form-control imageuploadinput" name="AboutLogo" type="file" id="formFile">   
+                                            </div>
+                                            <div id="preview-image" class="imageupload-preview">
+                                                @if (!String.IsNullOrEmpty(Model.AboutLogo))
+                                                {
+                                                    <img src="~/img/@Model.AboutLogo" />
+                                                }
+                                                else
+                                                {
+                                                     <div class="vertical-center">Second Image</div>
+                                                }
+                                   
+                                            </div>                                  
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="mb-3">
+                                            <label for="example-search-input" class="col-form-label">Text <span class="text-danger">*</span></label>
+                                            <textarea class="form-control" id="AboutText" name="AboutText" required value="@Model.AboutText" placeholder="Please Text" cols="30" rows="5"  >@Model.AboutText</textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="mb-3 row">
+                                    <div class="col-md-12">
+                                        <button type="submit" class="btn btn-primary waves-effect waves-light w-md"><i class="fa fa-save me-1"></i>Submit</button>
+                                    </div>
+                                </div>  
+                            </form>
+                                                    
+                        </div>
+                    </div>
+                </div> <!-- end col -->
+            </div>
+        <!-- end row -->
+                        
+    </div> <!-- container-fluid -->
+</div>
+@section scripts {
+<script type="text/javascript">     
+   $(".imageuploadinput").on("change", function(e) {
+        const files = e.target.files[0];
+        var targetElement = this;
+        if (files) {
+            const fileReader = new FileReader();
+            fileReader.readAsDataURL(files);
+            fileReader.addEventListener("load", function() {
+                $(targetElement).closest(".image_div").find(".imageupload-preview").html(`<img src="${this.result}" />`);
+            });
+        }
+    });
+</script>
+}

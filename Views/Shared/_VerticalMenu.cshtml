@@ -1,0 +1,159 @@
+﻿@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }
+    public async Task<String> GetUrl(string SocialId)
+    {
+        var socials = await _context.Socials.ToListAsync();
+        var validtext = socials.Where(x => x.SocialId == SocialId).FirstOrDefault();
+        string returndata = "";
+        if (validtext != null)
+        {
+            returndata = validtext.SocialUrl;
+        }
+        return returndata;
+    }
+    public async Task<String> GetInfo(string Info)
+    {
+        var configs = await _context.Webconfig.ToListAsync();
+        var validtext = configs.Where(x => x.Item == Info).FirstOrDefault();
+        string returndata = "";
+        if (validtext != null)
+        {
+            returndata = validtext.Content;
+        }
+        return returndata;
+    }
+}
+<div class="vertical-menu">
+
+                <!-- LOGO -->
+    <div class="navbar-brand-box">
+        <a href="/home" class="logo logo-dark">
+            <span class="logo-sm">
+                <img src="~/img/logo_sm.png" alt="" height="40">
+            </span>
+            <span class="logo-lg">
+                <img src="~/img/@await GetInfo("Logo")" alt="" height="50">
+            </span>
+        </a>        
+    </div>
+
+    <button type="button" class="btn btn-sm px-3 font-size-16 header-item waves-effect vertical-menu-btn">
+        <i class="fa fa-fw fa-bars"></i>
+    </button>
+
+    <div data-simplebar class="sidebar-menu-scroll">
+
+        <!--- Sidemenu -->
+        <div id="sidebar-menu">
+            <!-- Left Menu Start -->
+            <ul class="metismenu list-unstyled" id="side-menu"> 
+                    <li>
+                        <a class="@Html.IsActive("dashboard", "Index")" asp-area="" asp-controller="dashboard" asp-action="Index">
+                            <i class="uil-adobe"></i>
+                            <span>Languages</span>
+                        </a>
+                    </li>
+                     <li>
+                        <a class="@Html.IsActive("slider", "Index")" asp-area="" asp-controller="slider" asp-action="Index">
+                            <i class="uil-image-check"></i>
+                            <span>Sliders</span>
+                        </a>
+                    </li>
+                     <li>
+                        <a class="@Html.IsActive("Setting", "About")" asp-area="" asp-controller="Setting" asp-action="About">
+                            <i class="uil-image-check"></i>
+                            <span>About Us</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="@Html.IsActive("visions", "Index")" asp-area="" asp-controller="visions" asp-action="Index">
+                            <i class="uil-image-check"></i>
+                            <span>Vision && Mission</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="@Html.IsActive("philosophies", "Index")" asp-area="" asp-controller="philosophies" asp-action="Index">
+                            <i class="uil-books"></i>
+                            <span>Philosophy</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="@Html.IsActive("Setting", "Whattodo")" asp-area="" asp-controller="Setting" asp-action="Whattodo">
+                            <i class="uil-image-check"></i>
+                            <span>What to do</span>
+                        </a>
+                    </li>
+                     <li>
+                        <a class="@Html.IsActive("newes", "Index")" asp-area="" asp-controller="newes" asp-action="Index">
+                            <i class="uil-newspaper"></i>
+                            <span>News</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="@Html.IsActive("events", "Index")" asp-area="" asp-controller="events" asp-action="Index">
+                            <i class="uil-newspaper"></i>
+                            <span>Events</span>
+                        </a>
+                    </li>
+               
+                             
+               
+                     <li>
+                        <a class="@Html.IsActive("teams", "Index")" asp-area="" asp-controller="teams" asp-action="Index">
+                            <i class="uil-users-alt"></i>
+                            <span>Leadership</span>
+                        </a>
+                    </li>
+                <li>
+                    <a class="@Html.IsActive("galleries", "Index")" asp-area="" asp-controller="galleries" asp-action="Index">
+                        <i class="uil-image-check"></i>
+                        <span>Photo Gallery</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="@Html.IsActive("divisions", "Index")" asp-area="" asp-controller="divisions" asp-action="Index">
+                        <i class="uil-th-large"></i>
+                        <span>Sections</span>
+                    </a>
+                </li>
+                 <li>
+                    <a class="@Html.IsActive("forms", "Index")" asp-area="" asp-controller="forms" asp-action="Index">
+                        <i class="uil-table"></i>
+                        <span>Online Forms</span>
+                    </a>
+                </li>
+                 <li>
+                    <a class="@Html.IsActive("smtp", "Index")" asp-area="" asp-controller="smtp" asp-action="Index">
+                        <i class="uil-envelope-alt"></i>
+                        <span>Smtp</span>
+                    </a>
+                </li>     
+                <li>
+                    <a class="@Html.IsActive("contacts", "Index")" asp-area="" asp-controller="contacts" asp-action="Index">
+                        <i class="uil-comment-alt-message"></i>
+                        <span>Contact us</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="@Html.IsActive("setting", "Index")" asp-area="" asp-controller="setting" asp-action="Index">
+                        <i class="uil-setting"></i>
+                        <span>Setting</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!-- Sidebar -->
+    </div>
+</div>

@@ -1,0 +1,107 @@
+﻿@model IEnumerable<MYSC.Models.Social>
+@{
+    Layout="_AdminLayout";
+    ViewData["Title"] = "Social";
+}
+  
+ <div class="page-content">
+    <div class="container-fluid">
+        <!-- start page title -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-flex align-items-center justify-content-between">
+                    <h4 class="mb-0">Social</h4>
+
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="/admin/dashboard"><i class="fa fa-home me-1"></i>Langauges</a></li>
+                            <li class="breadcrumb-item active">Social</li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header bg-primary">
+                        <h4 class="card-title text-white mb-0"><i class="fab fa-linkedin me-1"></i>Social</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-2">
+                            <div class="col-md-12 text-end">
+                                <div class="mb-3">
+                                    <a href="javascript:void(0);" class="btn btn-primary waves-effect waves-light" data-bs-toggle="modal" data-bs-target="#socialModal"><i class="mdi mdi-plus me-2"></i> Add New</a>
+                                </div>
+                            </div>
+                        </div>
+                        <table id="social_table" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                            <thead>
+                                <tr class="bg-primary text-white">
+                                    <th>Social ID</th>
+                                    <th>Social Url</th>
+                                    <th class="text-center" style="width:70px">Action</th>                                   
+                                </tr>
+                            </thead>       
+                            
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.SocialId)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.SocialUrl)
+                                    </td>   
+                                    <td class="text-center">
+                                        <div class="btn-group">
+                                            <a href="javascript:void(0);" class="btn btn-primary btn-sm" onclick="editSocial('@item.Id')"><i class="uil uil-pen font-size-18"></i></a>
+                                            <a href="javascript:void(0);" class="btn btn-danger btn-sm" onclick="deleteSocial('@item.Id')"><i class="uil uil-trash-alt font-size-18"></i></a>
+                                        </div>                                       
+                                    </td> 
+                                </tr>                                   
+                                }
+                            </tbody>
+                        </table>                      
+                    </div>
+                </div>
+            </div>
+        </div>                        
+    </div> 
+</div>
+<!-- sample modal content -->
+<div id="socialModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+     <div class="modal-dialog modal-dialog-centered">
+        
+            <div class="modal-content">
+                <form id="socialform" asp-action="save" asp-controller="social" method="post">
+                <div class="modal-header bg-primary">
+                    <h5 class="modal-title text-white" id="myModalLabel">Add Socail</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="Id" id="id" />
+                    <div class="mb-3 ">
+                        <label for="example-text-input" class="col-form-label">Socail ID<span class="text-danger">*</span></label>
+                         <input class="form-control" id="socialid" name="SocialId" type="text" placeholder="please input social Id" required>
+                    </div>
+                    <div class="mb-3 ">
+                        <label for="example-text-input" class="col-form-label">Social Url<span class="text-danger">*</span></label>
+                        <input class="form-control" id="socialurl" name="SocialUrl" placeholder="please input url." required>
+                    </div>
+                                                                    
+                </div>
+                <div class="modal-footer">
+                     <button type="submit" class="btn btn-primary waves-effect waves-light"><i class="fa fa-save me-1"></i>Save</button>
+                    <button type="button" class="btn btn-danger waves-effect" data-bs-dismiss="modal"><i class="fa fa-times me-1"></i>Close</button>
+                </div>
+                </form>
+            </div><!-- /.modal-content -->
+        
+        
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->

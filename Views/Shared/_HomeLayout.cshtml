@@ -1,0 +1,214 @@
+﻿
+@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }
+    public async Task<String> GetUrl(string SocialId)
+    {
+        var socials = await _context.Socials.ToListAsync();
+        var validtext = socials.Where(x => x.SocialId == SocialId).FirstOrDefault();
+        string returndata = "";
+        if (validtext != null)
+        {
+            returndata = validtext.SocialUrl;
+        }
+        return returndata;
+    }
+    public async Task<String> GetInfo(string Info)
+    {
+        var configs = await _context.Webconfig.ToListAsync();
+        var validtext = configs.Where(x => x.Item == Info).FirstOrDefault();
+        string returndata = "";
+        if (validtext != null)
+        {
+            returndata = validtext.Content;
+        }
+        return returndata;
+    }
+}
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="title" content="@await GetInfo("HeadTitle")">
+    <meta name="keywords" content="@await GetInfo("KeyWord")">
+    <link type="image/x-icon" rel="icon" href="~/img/favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/aos.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/owl.theme.default.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/owl.carousel.css" asp-append-version="true" />
+    <link href="https://netdna.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+</head>
+<body>
+    <core-loading-screen id="loading-bg" >
+        <div class="loading-logo">
+            <img src="~/img/@await GetInfo("Logo")" alt="Logo" style="width: 250px;" />
+        </div>
+        <div class="loading">
+            <div class="effect-1 effects"></div>
+            <div class="effect-2 effects"></div>
+            <div class="effect-3 effects"></div>
+        </div>
+    </core-loading-screen>
+    <div id="page" >
+        <section class="fixed-top">
+        <div class="bg_gradient">
+            <header>
+                <nav class="navbar navbar-expand-lg navbar-toggleable-lg navbar-dark">
+                    <div class="container">
+                        <a class="navbar-brand pt-0" asp-area="" asp-controller="Home" asp-action="Index"><img src="~/img/@await GetInfo("Logo")" style="height:70px" ></a>
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                        <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                            <ul class="navbar-nav flex-grow-1">
+                                 <li class="nav-item ">
+                                    <a class="nav-link text-white" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                                </li>
+                                <li class="nav-item">
+                                        <a class="nav-link text-white" href="#about_us">About Us</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" href="#vision_mission">Vision & Mission</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" href="#philosophy">Philosophy</a>
+                                </li>
+                                <li class="nav-item">
+                                        <a class="nav-link text-white" href="#what_we_do">What we do</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" href="#news">News</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" href="#events">Events</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" href="#team">Leadership</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white @Html.IsActive("division", "Index")" asp-area="" asp-controller="division" asp-action="Index">Our Sections</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white @Html.IsActive("gallery", "Index")" asp-area="" asp-controller="gallery" asp-action="Index">Photo Gallery</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white @Html.IsActive("onlineform", "Index")" asp-area="" asp-controller="onlineform" asp-action="Index">Online Forms</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+        </div>
+    </section>
+     @RenderBody()      
+
+    
+    <footer class="bg_footer text-muted">
+        <div class="container pt-10 pb-3">
+            <div class="row">
+                <div class="col-md-4 mt-2">
+                    <h4 class="text-white">Contact Us</h4>
+                    <div class="br_red mt-1 mb-3"></div>
+                    <ul class="navbar-nav">
+                        <li><a href="#contact_us" class="text-white opacity-75 animation_link">@await GetInfo("Street")</a></li>
+                        <li><a href="#contact_us" class="text-white opacity-75 animation_link">@await GetInfo("City")</a></li>
+                        <li><a href="#contact_us" class="text-white opacity-75 animation_link">@await GetInfo("Country")</a></li>
+                        <li><a href="#contact_us" class="text-white opacity-75 animation_link">@await GetInfo("Tell")</a></li>
+                        <li><a href="#contact_us" class="text-white opacity-75 animation_link">@await GetInfo("Email")</a></li>
+                        <li><a href="#contact_us" class="text-white opacity-75 animation_link">@await GetInfo("Fax")</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mt-2">
+                    <h4 class="text-white">Links</h4>
+                    <div class="br_red mt-1 mb-3"></div>
+                    <ul class="navbar-nav">
+                        <li><a href="#about_us" class="text-white opacity-75 animation_link">About Us</a></li>
+                        <li><a href="#news" class="text-white opacity-75 animation_link">News</a></li>
+                         <li><a href="#events" class="text-white opacity-75 animation_link">Events</a></li>
+                        <li><a asp-area="" asp-controller="gallery" asp-action="Index" class="text-white opacity-75 animation_link">Photo Gallery</a></li>
+                        <li><a asp-area="" asp-controller="onlineform" asp-action="Index" class="text-white opacity-75 animation_link">Online Forms</a></li>
+                       
+                    </ul>
+                </div>
+                <div class="col-md-4 mt-2">
+                    <h4 class="text-white">Information</h4>
+                    <div class="br_red mt-1 mb-3"></div>
+                    <ul class="navbar-nav">
+                        <li><a asp-area="" asp-controller="terms" asp-action="Index" class="text-white opacity-75 animation_link ">Terms & Conditions </a></li>
+                        
+                    </ul>
+                    <h4 class="text-white">Social Media</h4>
+                    <div class="br_red mt-1 mb-3"></div>
+                    <div>
+                          @if (!String.IsNullOrEmpty(await GetInfo("Facebook")))
+                        {
+                            <a href="@await GetInfo("Facebook")" target="_blank">
+                                <img src="~/icon/facebook.png" alt="">
+                            </a>
+                        }
+                        @if (!String.IsNullOrEmpty(await GetInfo("Youtube")))
+                        {
+                            <a href="@await GetInfo("Youtube")" target="_blank">
+                                <img src="~/icon/youtube.png" alt="">
+                            </a>
+                        }
+                        @if (!String.IsNullOrEmpty(await GetInfo("Intgram")))
+                        {
+                           <a href="@await GetInfo("Intgram")" target="_blank">
+                                <img src="~/icon/intgram.png" alt="">
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <section class="bg-primary copyright_section">
+        <div class="container ">
+            <div class="row">
+                <div class="col-md-12 text-white text-center py-3">
+                    <p class="text-white mb-0" style="font-size: 14px;">Copyright &copy; @DateTime.Now.Year. @await GetInfo("FooterTitle")</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+    <input type="hidden" name="site_key" id="site_key" value="@await GetInfo("SiteKey")">
+
+    <div id="loadingModal">
+        <div class="spinner"></div>
+    </div>
+    <button id="scrollTopBtn" class="btn btn-primary">↑</button>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/owl.carousel.min.js" asp-append-version="true"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="~/js/script.js" ></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/aos.js" asp-append-version="true"></script> 
+    <script src="https://www.google.com/recaptcha/api.js?render=@await GetInfo("SiteKey")"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=@await GetInfo("GoogleCode")"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '@await GetInfo("GoogleCode")');
+    </script>
+</body>
+</html>

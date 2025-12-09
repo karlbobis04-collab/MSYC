@@ -1,0 +1,214 @@
+﻿@model MYSC.Models.Division
+@{
+    Layout="_AdminLayout";
+    ViewData["Title"] = "Edit Section";
+}
+ <div class="page-content">
+    <div class="container-fluid">
+        <!-- start page title -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-flex align-items-center justify-content-between">
+                    <h4 class="mb-0">Edit Section</h4>
+
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="/admin/dashboard"><i class="fa fa-home me-1"></i>Langauges</a></li>
+                            <li class="breadcrumb-item"><a asp-action="index" asp-controller="divisions">Sections</a></li>
+                            <li class="breadcrumb-item active">Edit Section</li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->         
+        <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                       <div class="card-header bg-primary">
+                            <h4 class="card-title text-white mb-0"><i class="fa fa-edit me-1"></i>Edit Section</h4>
+                        </div>
+                        <div class="card-body">
+                            @if(TempData["message"] != null){ 
+                                 <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="uil uil-check me-2"></i>
+                                    @TempData["message"]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                    </button>
+                                </div>
+                            }
+                            <form id="create_form"  method="post" asp-action="update" asp-controller="divisions" enctype="multipart/form-data">  
+                                <input type="hidden" name="Id" value="@Model.Id">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                          <h5>User Information</h5> 
+                                          <hr>
+                                          <div class="mb-3 ">
+                                            <label for="example-text-input" class="col-form-label">Title<span class="text-danger">*</span></label>
+                                             <input class="form-control" id="Title" name="Title" value="@Model.Title" type="text" placeholder="Enter Title" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="example-text-input" class="col-form-label">Text<span class="text-danger">*</span></label> 
+                                            <textarea class="form-control" id="Text" value="@Model.Text" placeholder="please input content" cols="30" rows="5" name="Text" required >@Model.Text</textarea>
+                                        </div>  
+                                         <div class="mb-3 image_div">
+                                            <div style="width:300px" >
+                                                <label for="formFile" class="form-label">Please Upload image <span class="text-danger">*</span></label>
+                                                <input class="form-control imageuploadinput" name="Photo" type="file" id="formFile">   
+                                            </div>
+                                            <div id="preview-image" class="imageupload-preview">
+                                            @if (Model.Photo != null)
+                                            {
+                                                <img src="~/uploads/divisions/@Model.Photo" />
+                                            }
+                                            else
+                                            {
+                                                 <div class="vertical-center">New Image</div>
+                                            }
+                                   
+                                            </div>                                  
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5>Office Address</h5> 
+                                        <hr>
+                                        <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Street</label>
+                                                <input class="form-control" id="Street" name="Street" value="@Model.Street" type="text" placeholder="Enter Street" >
+                                        </div>
+                                            <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">City</label>
+                                                <input class="form-control" id="City" name="City" value="@Model.City" type="text" placeholder="Enter City" >
+                                        </div>
+                                            <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Country</label>
+                                                <input class="form-control" id="Country" name="Country" value="@Model.Country" type="text" placeholder="Enter Country" >
+                                        </div>
+                                        <h5 class="mt-5">Contact Detail</h5> 
+                                        <hr>
+                                        <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Tell</label>
+                                                <input class="form-control" id="Tell" name="Tell" value="@Model.Tell" type="text" placeholder="Enter Tell" >
+                                        </div>
+                                            <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Email</label>
+                                                <input class="form-control" id="Email" name="Email" value="@Model.Email" type="text" placeholder="Enter Email" >
+                                        </div>
+                                            <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Fax</label>
+                                                <input class="form-control" id="Fax" name="Fax" value="@Model.Fax" type="text" placeholder="Enter Fax" >
+                                        </div>
+                                    </div>
+                                </div>
+                                <h5 class="mt-3">Social Information</h5> 
+                                <hr>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Facebook URL</label>
+                                                <input class="form-control" id="FacebookUrl" name="FacebookUrl" value="@Model.FacebookUrl" type="text" placeholder="Enter Facebook URL" >
+                                        </div>
+                                            <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Twitter URL</label>
+                                                <input class="form-control" id="TwitterUrl" name="TwitterUrl" value="@Model.TwitterUrl" type="text" placeholder="Enter Twitter URL" >
+                                        </div>
+                                            <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Linkedin URL</label>
+                                                <input class="form-control" id="LinkedinUrl" name="LinkedinUrl" value="@Model.LinkedinUrl" type="text" placeholder="Enter Linkedin URL" >
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Youtube URL</label>
+                                                <input class="form-control" id="YoutubeURL" name="YoutubeURL" value="@Model.YoutubeURL" type="text" placeholder="Enter Youtube URL" >
+                                        </div>
+                                            <div class="mb-2">
+                                            <label for="example-text-input" class="col-form-label">Instagram URL</label>
+                                                <input class="form-control" id="InstagramUrl" name="InstagramUrl"  value="@Model.InstagramUrl" type="text" placeholder="Enter Instagram URL" >
+                                        </div>
+                                    </div>
+                                </div>
+                                                               
+                                <hr>
+                                <div class="mb-1">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                             <button type="submit" class="btn btn-primary waves-effect waves-light"><i class="fa fa-save me-1"></i>Save</button>
+                                        </div>
+                                        <div class="col-md-6 text-end">
+                                           <a asp-action="index" asp-controller="divisions" class="btn btn-danger waves-effect waves-light"><i class="fa fa-times me-1"></i>Cancel</a>
+                                        </div>
+                                    </div>
+                                </div> 
+                            </form>
+                            <div class="row mb-2 mt-5">
+                                    <div class="col-md-6">
+                                    <div class="mb-1">
+                                        <h5 class="mt-3"> <i class="fa fa-list me-1"></i>Section Slider</h5>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-end">
+                                    <div class="mb-1">
+                                        <a  class="btn btn-primary waves-effect waves-light" href="/admin/section/@Model.Id/detail/create"><i class="mdi mdi-plus me-2"></i> Add Section</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <table id="detail_table" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                <thead class="bg-primary text-white">
+                                    <tr>
+                                        <th style="width:120px">#</th>
+                                        <th>Title</th>
+                                        <th>HyperLink</th>
+                                        <th class="text-center" style="width:70px">Action</th>                                   
+                                    </tr>
+                                </thead>       
+                                
+                                <tbody>
+                                     @foreach (var item in Model.sliders)
+                                {
+                                <tr>
+                                    <td class="text-center">
+                                      <img src="~/uploads/divisions/@Html.DisplayFor(modelItem => item.Photo)" class="img-fluid" alt="" style="width: 100px;">
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Title)
+                                    </td>
+                                    <td>
+                                          @Html.DisplayFor(modelItem => item.HyperLink)
+                                    </td>                                    
+                                    <td class="text-center">
+                                        <div class="btn-group">
+                                            <a href="/admin/section/detail/edit/@Html.DisplayFor(modelItem => item.Id)" class="btn btn-primary btn-sm"><i class="uil uil-pen font-size-18"></i></a>
+                                            <a href="javascript:void(0);" class="btn btn-danger btn-sm" onclick="deleteDetailDivision('@item.Id')"><i class="uil uil-trash-alt font-size-18"></i></a>
+                                        </div>                                        
+                                    </td> 
+                                </tr>                                   
+                                }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div> <!-- end col -->
+            </div>
+        <!-- end row -->
+    </div> <!-- container-fluid -->
+</div>
+
+@section scripts {
+<script type="text/javascript">
+   $(".imageuploadinput").on("change", function(e) {
+        const files = e.target.files[0];
+        var targetElement = this;
+        if (files) {
+            const fileReader = new FileReader();
+            fileReader.readAsDataURL(files);
+            fileReader.addEventListener("load", function() {
+                $(targetElement).closest(".image_div").find(".imageupload-preview").html(`<img src="${this.result}" />`);
+            });
+        }
+    });
+</script>
+}

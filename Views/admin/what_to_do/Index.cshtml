@@ -1,0 +1,127 @@
+﻿@model MYSC.Models.WhatTodoModel
+@{
+    Layout="_AdminLayout";
+    ViewData["Title"] = "What To Do";
+}
+  
+ <div class="page-content">
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-flex align-items-center justify-content-between">
+                    <h4 class="mb-0">What To Do</h4>
+
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="/admin/dashboard"><i class="fa fa-home me-1"></i>Langauges</a></li>
+                            <li class="breadcrumb-item active">What To Do</li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->         
+        <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                       <div class="card-header bg-primary">
+                            <h4 class="card-title text-white mb-0"><i class="fa fa-envelope me-1"></i>What To Do</h4>
+                        </div>
+                        <div class="card-body">
+                            @if(TempData["message"] != null){ 
+                                 <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="uil uil-check me-2"></i>
+                                    @TempData["message"]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                    </button>
+                                </div>
+                            }
+                            <form asp-action="WhattodoUpdate" asp-controller="setting" method="post" enctype="multipart/form-data">
+                                <div class="row">
+                                    <div class="col-md-12">                                       
+                                        <div class="mb-3">
+                                            <label for="example-search-input" class="col-form-label">Text <span class="text-danger">*</span></label>
+                                            <textarea class="form-control" id="WhatTodoText" name="WhatTodoText" required value="@Model.WhatTodoText" placeholder="Please Text" cols="30" rows="5"  >@Model.WhatTodoText</textarea>
+                                        </div>
+                                        
+                                    </div>                                    
+                                </div>
+                                <hr>
+                                <div class="mb-3 row">
+                                    <div class="col-md-12">
+                                        <button type="submit" class="btn btn-primary waves-effect waves-light w-md"><i class="fa fa-save me-1"></i>Submit</button>
+                                    </div>
+                                </div>  
+                            </form>
+                             <div class="row mb-2 mt-5">
+                                 <div class="col-md-6">
+                                    <div class="mb-1">
+                                        <h5 class="mt-3"> <i class="fa fa-list me-1"></i>Slider Photos</h5>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-end">
+                                    <div class="mb-1">
+                                        <a  class="btn btn-primary waves-effect waves-light" href="/admin/whattodo/create"><i class="mdi mdi-plus me-2"></i> Add Photo</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <table id="detail_table" class="table table-bordered dt-responsive nowrap" style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                <thead class="bg-primary text-white">
+                                    <tr>
+                                        <th style="width:120px">#</th>
+                                        <th>Title</th>
+                                        <th>HyperLink</th>
+                                        <th class="text-center" style="width:70px">Action</th>                                   
+                                    </tr>
+                                </thead>       
+                                
+                                <tbody>
+                                     @foreach (var item in Model.Sliders)
+                                {
+                                <tr>
+                                    <td class="text-center">
+                                      <img src="~/img/@Html.DisplayFor(modelItem => item.Photo)" class="img-fluid" alt="" style="width: 100px;">
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Title)
+                                    </td>
+                                    <td>
+                                          @Html.DisplayFor(modelItem => item.HyperLink)
+                                    </td>                                    
+                                    <td class="text-center">
+                                        <div class="btn-group">
+                                            <a href="/admin/whattodo/edit/@Html.DisplayFor(modelItem => item.Id)" class="btn btn-primary btn-sm"><i class="uil uil-pen font-size-18"></i></a>
+                                            <a href="javascript:void(0);" class="btn btn-danger btn-sm" onclick="deleteWhatToDoDetail('@item.Id')"><i class="uil uil-trash-alt font-size-18"></i></a>
+                                        </div>                                        
+                                    </td> 
+                                </tr>                                   
+                                }
+                                </tbody>
+                            </table>                       
+                        </div>
+                    </div>
+                </div> <!-- end col -->
+            </div>
+        <!-- end row -->
+                        
+    </div> <!-- container-fluid -->
+</div>
+@section scripts {
+<script type="text/javascript">     
+   $(".imageuploadinput").on("change", function(e) {
+        const files = e.target.files[0];
+        var targetElement = this;
+        if (files) {
+            const fileReader = new FileReader();
+            fileReader.readAsDataURL(files);
+            fileReader.addEventListener("load", function() {
+                $(targetElement).closest(".image_div").find(".imageupload-preview").html(`<img src="${this.result}" />`);
+            });
+        }
+    });
+</script>
+}

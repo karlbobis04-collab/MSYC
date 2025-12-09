@@ -1,0 +1,94 @@
+﻿@model IEnumerable<MYSC.Models.OnlineForm>
+@using Microsoft.EntityFrameworkCore
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }
+    public async Task<String> GetInfo(string info)
+    {
+        var Webconfig = await _context.Webconfig.ToListAsync();
+        var valid_data = Webconfig.Where(x => x.Item == info).FirstOrDefault();
+        string returndata = "";
+        if (valid_data != null)
+        {
+            returndata = valid_data.Content;
+        }
+        return returndata;
+    }
+}
+@{
+    Layout="_Layout";
+}
+<title>Online Forms – Ministry of Youth, Sports & Community Empowerment</title>
+<meta name="description" content="Access online forms for programme registration, funding applications, service requests, volunteer sign-ups, and other ministry submissions.">
+<link rel="canonical" href="@await GetInfo("Domain")/onlineform">
+<div class="container-fluid px-0">
+        <main class="mt-10" role="main ">
+            <section>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 mt-4">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb pl-0 bg-white">
+                                    <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">Online Forms</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div class="container-fluid px-0">
+        <main role="main ">
+            <section class="pb-10 mt-3">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h1 class="text-center" data-aos="fade-up">
+                                Online Forms
+                            </h1>
+                        </div>
+                    </div>
+                    @if (TempData["Message"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="uil uil-check me-2"></i>
+                            @TempData["Message"]                            
+                        </div>
+                    }
+                    <div class="row mt-5 match-height justify-content-center">
+                         @foreach (var item in Model)
+                        {
+                            <div class="col-md-4 my-3" data-aos="flip-left">
+                                <a href="/form/@Html.DisplayFor(modelItem => item.Id)">
+                                    <div class="card card-item  w-100 card-shadow">
+                                        <div class="card-body">
+                                            <div class="card-img text-center">
+                                                <img src="~/uploads/forms/@Html.DisplayFor(modelItem => item.Photo)" class="img-fluid" style="width: 250px;" alt="">
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12 text-center py-4">
+                                                    <a href="/form/@Html.DisplayFor(modelItem => item.Id)" class="font-bold text-link">@Html.DisplayFor(modelItem => item.Title)</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>

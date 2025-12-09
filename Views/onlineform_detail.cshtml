@@ -1,0 +1,263 @@
+﻿@model MYSC.Models.OnlineForm
+@using Microsoft.EntityFrameworkCore
+@using System.Globalization;
+@inject CompanyDBContext _context
+@functions{
+    public async Task<String> GetString(string LangId)
+    {
+        var languages = await _context.Languages.ToListAsync();
+        var validtext = languages.Where(x => x.LangId == LangId).FirstOrDefault();
+        string returndata = LangId;
+        if (validtext != null)
+        {
+            returndata = validtext.LangText;
+        }
+        return returndata;
+    }
+    public async Task<String> GetFileSize()
+    {
+        var webconfigs = await _context.Webconfig.ToListAsync();
+        var validtext = webconfigs.Where(x => x.Item == "MaxFileSize").FirstOrDefault();
+        string returndata = "";
+        if (validtext != null)
+        {
+            returndata = "(Max File Size: "+validtext.Content.ToString()+"MB)";
+        }
+        return returndata;
+    }
+    public async Task<String> GetInfo(string Info)
+    {
+        var configs = await _context.Webconfig.ToListAsync();
+        var validtext = configs.Where(x => x.Item == Info).FirstOrDefault();
+        string returndata = "";
+        if (validtext != null)
+        {
+            returndata = validtext.Content;
+        }
+        return returndata;
+    }
+    public async Task<int> GetFileByteSize()
+    {
+        var webconfigs = await _context.Webconfig.ToListAsync();
+        var validtext = webconfigs.Where(x => x.Item == "MaxFileSize").FirstOrDefault();
+        int returndata = 0;
+        if (validtext != null)
+        {
+            if (validtext.Content !="")
+            {
+                float file_size = float.Parse(validtext.Content, CultureInfo.InvariantCulture.NumberFormat) * 1024 * 1024;
+                returndata = (int)file_size;
+            }          
+        }
+        return returndata;
+    }
+}
+@{
+    Layout="_Layout";
+    ViewData["Title"] = "Online Form";
+}
+<title>MYSC Analytics</title>
+<meta name="description" content="">
+<link rel="canonical" href="@await GetInfo("Domain")/about">
+<style>
+    .form-control{
+        border-top: unset;
+        border-left: unset;
+        border-right: unset;
+        border-radius: 0px;
+    }
+</style>
+<script src="https://www.google.com/recaptcha/api.js?render=@await GetInfo("SiteKey")"></script>
+<div class="container-fluid px-0">
+        <main class="mt-10" role="main">
+            <section>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 mt-4">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb pl-0 bg-white">
+                                    <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                                     <li class="breadcrumb-item"><a asp-area="" asp-controller="onlineform" asp-action="Index">Online Forms</a></li>
+                                     <li class="breadcrumb-item active" aria-current="page">@Html.DisplayFor(modelItem => Model.Title)</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+   <div class="container-fluid px-0">
+        <main role="main">
+            <section class="pb-10 mt-3">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3>
+                               @Html.DisplayFor(modelItem => Model.Title)
+                            </h3>
+                            <p class="mb-0 text-center">@Html.DisplayFor(modelItem => Model.Text)</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <img src="~/uploads/forms/@Html.DisplayFor(modelItem => Model.Photo)" class="img-fluid"  alt="">
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                        <form method="post" id="online_form" asp-action="saveFormData" asp-controller="onlineform" enctype="multipart/form-data">
+                            <input type="hidden" name="newData.OnlineFormId" value="@Model.Id">
+                                <div class="card border-0 bg-light">
+                                    <div class="card-body">
+                                    @{
+                                        int number = 0;
+                                        int qty = 1;
+                                    }
+                                        @foreach (var item in Model.Sections)
+                                       {
+                                           <div class="row mb-4" >
+                                            <div class="col-md-12 text-center">
+                                                <h4 class="text-primary">@Html.DisplayFor(modelItem => item.Title)</h4>
+                                                <p class="" style="font-size:14px">@Html.DisplayFor(modelItem => item.Text)</p>
+                                            </div>
+                                            
+                                            @foreach (var arr in item.Elements)
+                                           {
+                                                <div class="col-md-12 mb-1" style="border-bottom:1px solid #eee">
+                                                    <div class="form-group d-flex align-items-center mb-1" >
+                                                        
+                                                        @if (arr.Type == "Short Text")
+                                                        {
+                                                            <label class="d-flex mr-1 mb-0 align-items-center" style="width: -webkit-fill-available;">
+                                                                <strong>@qty. &nbsp;</strong>
+                                                                @Html.DisplayFor(modelItem => arr.Label)
+                                                                @if (arr.Required == 1)
+                                                                {
+                                                                    <span class="text-danger">*</span>
+                                                                }:
+                                                            </label>
+                                                            <input type="hidden" class="input_id" value="@arr.Id" name="newData.items[@number].Cell">
+                                                            @if (arr.Required == 1)
+                                                            {
+                                                                <input type="text" required placeholder="@Html.DisplayFor(modelItem => arr.Note)" class="form-control input_box"  name="newData.items[@number].Value"  >
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="text" placeholder="@Html.DisplayFor(modelItem => arr.Note)" class="form-control input_box" name="newData.items[@number].Value"  >
+                                                            }
+
+                                                        } else if (arr.Type == "Long Text")
+                                                        {
+                                                            <label class="d-flex mr-1 mb-0">
+                                                                @Html.DisplayFor(modelItem => arr.Label)
+                                                                @if (arr.Required == 1)
+                                                                {
+                                                                    <span class="text-danger">*</span>
+                                                                }:
+                                                            </label>
+                                                            <input type="hidden" class="input_id" value="@arr.Id" name="newData.items[@number].Cell">
+                                                            @if (arr.Required == 1)
+                                                            {
+                                                                 <textarea required placeholder="@Html.DisplayFor(modelItem => arr.Note)" cols="30" rows="3" class="form-control input_box" name="newData.items[@number].Value"  ></textarea>
+                                                            }
+                                                            else
+                                                            {
+                                                                <textarea placeholder="@Html.DisplayFor(modelItem => arr.Note)" cols="30" rows="3" class="form-control input_box" name="newData.items[@number].Value"  ></textarea> 
+                                                            }
+                                                        
+
+                                                        }else if (arr.Type == "Date")
+                                                        {
+                                                            <label class="d-flex mr-1 mb-0">
+                                                                @Html.DisplayFor(modelItem => arr.Label)
+                                                                @if (arr.Required == 1)
+                                                                {
+                                                                    <span class="text-danger">*</span>
+                                                                }
+                                                            </label>
+                                                            <input type="hidden" class="input_id" value="@arr.Id" name="newData.items[@number].Cell">
+                                                            @if (arr.Required == 1)
+                                                            {
+                                                                <input type="date" required placeholder="@Html.DisplayFor(modelItem => arr.Note)" class="form-control input_box" name="newData.items[@number].Value"  >
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="date" placeholder="@Html.DisplayFor(modelItem => arr.Note)" class="form-control input_box" name="newData.items[@number].Value"  >  
+                                                            }
+
+                                                        }
+                                                        else if (arr.Type == "File")
+                                                        {
+                                                            <label class="d-flex mr-1 mb-0">
+                                                                @Html.DisplayFor(modelItem => arr.Label) @await GetFileSize()
+                                                                @if (arr.Required == 1)
+                                                                {
+                                                                    <span class="text-danger">*</span>
+                                                                }
+                                                            </label>
+                                                            <input type="hidden" class="input_id" value="@arr.Id" name="newData.items[@number].Cell">
+                                                            @if (arr.Required == 1)
+                                                            {
+                                                                <input type="file" multiple required placeholder="@Html.DisplayFor(modelItem => arr.Note)" class="form-control input_box" name="newData.items[@number].Files" accept=".csv, .xls, .xlsx, text/csv, application/csv,
+                                                                    text/comma-separated-values, application/csv, application/excel,
+                                                                    application/vnd.msexcel, text/anytext, application/vnd. ms-excel,
+                                                                    application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.png,.jpeg,.pdf,.doc, .docx">
+                                                            }
+                                                            else
+                                                            {
+                                                                <input type="file" multiple placeholder="@Html.DisplayFor(modelItem => arr.Note)" class="form-control input_box" name="newData.items[@number].Files" accept=".csv, .xls, .xlsx, text/csv, application/csv,
+                                                                text/comma-separated-values, application/csv, application/excel,
+                                                                application/vnd.msexcel, text/anytext, application/vnd. ms-excel,
+                                                                application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.png,.jpeg,.pdf,.doc, .docx">
+                                                            }
+                                                            <small>You can only upload jpeg, png, pdf, word,and excel file.</small>
+                                                        }
+                                                        @{
+                                                            number++;
+                                                            qty++;
+                                                        }
+                                                    </div>
+                                                </div>
+                                           }                                        
+                                        
+                                        </div>
+                                       }
+                                        <div class="row mt-5">
+                                            <div class="col-md-12 text-center">
+                                                <input type="hidden" name="recaptcha_token" id="recaptcha_token">
+                                                <button type="submit" class="btn btn-primary px-4">Submit Now</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+    <input type="hidden" name="site_key" id="site_key" value="@await GetInfo("SiteKey")">
+    @section scripts {
+    <script type="text/javascript">
+        var maxsize = @await GetFileByteSize();
+        $("input[type='file']").on("change", function(e){
+            var input = this;
+            if (input.files.length > 0) { 
+                for (var i=0; i < input.files.length; i++) {
+                    if (maxsize > 0) {
+                        if (input.files[i]['size'] > maxsize) {
+                            swal({
+                                title: "Error!",
+                                text: "Please check your file size.",
+                                icon: "error",
+                            });
+                            $(this).val("").trigger("change");
+                            return;
+                        }
+                    }
+                }
+            }
+        });      
+    </script>
+}
